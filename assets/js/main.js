@@ -39,15 +39,11 @@
       });
     }
 
-    function card(r, index) {
+    function card(r) {
       var media = r.image
         ? '<img src="' + esc(r.image) + '" alt="' + esc(r.name) + '" width="580" height="450" loading="lazy" decoding="async" class="w-full h-full object-cover">'
         : '<div class="w-full h-full flex items-center justify-center text-outline-variant" role="img" aria-label="' + esc(r.name) + ' — фото пока нет">' +
             '<span class="material-symbols-outlined text-headline-lg" aria-hidden="true">restaurant</span></div>';
-      var badge = index < 3
-        ? '<span class="absolute top-gutter-sm left-gutter-sm w-8 h-8 flex items-center justify-center rounded-sm bg-accent text-on-accent font-mono text-mono-md tabular-nums border border-gold-dark/20">' +
-            '<span data-design-text-token="mono-md">' + (index + 1) + '</span></span>'
-        : '';
       var time = r.time
         ? '<div class="flex items-center gap-gutter-md text-on-surface-variant">' +
             '<span class="inline-flex items-center gap-gutter-xs font-body text-body-md tabular-nums" data-design-text-token="body-md">' +
@@ -62,7 +58,7 @@
 
       return '<article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-container-high border border-outline-variant rounded-md overflow-hidden flex flex-col transition-transform duration-state-change ease-state-change hover:-translate-y-0.5">' +
         '<a href="' + esc(r.url) + '" target="_blank" rel="noopener" class="group flex flex-col flex-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-warm-gold">' +
-          '<div class="relative aspect-[4/3] bg-surface-container">' + media + badge + '</div>' +
+          '<div class="relative aspect-[4/3] bg-surface-container">' + media + '</div>' +
           '<div class="p-gutter-md flex flex-col gap-gutter-sm flex-1 justify-between">' +
             '<header><h3 class="font-title text-title-lg text-on-surface group-hover:text-secondary transition-colors duration-state-change ease-state-change" data-design-text-token="title-lg">' + esc(r.name) + '</h3></header>' +
             '<div class="flex flex-col gap-gutter-sm">' + time + rating + '</div>' +
@@ -73,7 +69,7 @@
 
     function renderNext() {
       var next = recipes.slice(shown, shown + BATCH);
-      grid.insertAdjacentHTML('beforeend', next.map(function (r, i) { return card(r, shown + i); }).join(''));
+      grid.insertAdjacentHTML('beforeend', next.map(card).join(''));
       shown += next.length;
       if (shown >= recipes.length) {
         if (observer) observer.disconnect();

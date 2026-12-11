@@ -1,7 +1,5 @@
-https://www.edimdoma.ru/retsepty/1197-salat-tsarskiy
-https://www.edimdoma.ru/retsepty/3648-retsept-varenya-iz-mandarinov-dolkami-bez-kozhury
-https://www.edimdoma.ru/retsepty/6327-salat-kuritsa-pod-kayfom
-https://www.edimdoma.ru/retsepty/7850-holodets-iz-kurinyh-lapok-s-okorochkom
+https://www.edimdoma.ru/retsepty/31609-krabovyy-salat
+https://www.edimdoma.ru/retsepty/34213-blinchiki-s-ikroy
 https://www.edimdoma.ru/retsepty/8012-seld-sobstvennogo-posola-naivkusneyshaya
 https://www.edimdoma.ru/retsepty/9148-krem-sharlott
 https://www.edimdoma.ru/retsepty/15174-manty-samye-vkusnye
@@ -17,15 +15,13 @@ https://www.edimdoma.ru/retsepty/25299-zavarnoy-krem-klassicheskiy-retsept
 https://www.edimdoma.ru/retsepty/30407-salat-tsezar
 https://www.edimdoma.ru/retsepty/31105-salat-berezka
 https://www.edimdoma.ru/retsepty/31571-pozy-buuzy-buryatskaya-kuhnya
-https://www.edimdoma.ru/retsepty/31609-krabovyy-salat
 https://www.edimdoma.ru/retsepty/31746-salat-nezhnyy
 https://www.edimdoma.ru/retsepty/32393-seld-pryanogo-posola-delaem-sami
+https://www.edimdoma.ru/retsepty/3648-retsept-varenya-iz-mandarinov-dolkami-bez-kozhury
 https://www.edimdoma.ru/retsepty/32514-schuchya-ikra-sobstvennoy-zasolki
 https://www.edimdoma.ru/retsepty/33381-olivie-klassicheskiy-retsept
 https://www.edimdoma.ru/retsepty/33409-zapechennaya-baranya-noga-s-chesnokom
 https://www.edimdoma.ru/retsepty/33763-salat-cherepashka
-https://www.edimdoma.ru/retsepty/34213-blinchiki-s-ikroy
-https://www.edimdoma.ru/retsepty/34439-shapka-monomaha-ili-granatovyy-braslet-bez-svekly
 https://www.edimdoma.ru/retsepty/34488-osetrina-zapechennaya-s-rozmarinom
 https://www.edimdoma.ru/retsepty/35027-granatovoe-ozherelie
 https://www.edimdoma.ru/retsepty/35282-tatarskiy-salat
@@ -122,7 +118,6 @@ https://www.edimdoma.ru/retsepty/153785-hrustyaschiy-salat-s-avokado-krevetkami-
 https://www.edimdoma.ru/retsepty/154025-klassicheskiy-salat-tbilisi-s-govyadinoy-i-fasolyu
 https://www.edimdoma.ru/retsepty/155450-krasnaya-ryba-v-duhovke-tselikom
 https://www.edimdoma.ru/retsepty/11816-lesnaya-polyana-salat
-https://www.edimdoma.ru/retsepty/16402-salat-kozyol-v-ogorode
 https://www.edimdoma.ru/retsepty/40891-aromatnaya-baranya-noga
 https://www.edimdoma.ru/retsepty/41483-utka-zapechennaya-s-apelsinami-i-yablokami
 https://www.edimdoma.ru/retsepty/62895-belkovyy-salat-podkova

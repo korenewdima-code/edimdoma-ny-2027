@@ -1,10 +1,18 @@
 [
  {
-  "id": 3648,
-  "name": "Рецепт варенья из мандаринов дольками без кожуры",
-  "url": "https://www.edimdoma.ru/retsepty/3648-retsept-varenya-iz-mandarinov-dolkami-bez-kozhury",
-  "image": "/assets/img/recipes/3648.jpg",
-  "time": "13 ч",
+  "id": 31609,
+  "name": "Крабовый салат",
+  "url": "https://www.edimdoma.ru/retsepty/31609-krabovyy-salat",
+  "image": "/assets/img/recipes/31609.jpg",
+  "time": "35 мин",
+  "rating": "5.0"
+ },
+ {
+  "id": 34213,
+  "name": "Блинчики с икрой",
+  "url": "https://www.edimdoma.ru/retsepty/34213-blinchiki-s-ikroy",
+  "image": "/assets/img/recipes/34213.jpg",
+  "time": "1 ч",
   "rating": "5.0"
  },
  {
@@ -128,14 +136,6 @@
   "rating": "5.0"
  },
  {
-  "id": 31609,
-  "name": "Крабовый салат",
-  "url": "https://www.edimdoma.ru/retsepty/31609-krabovyy-salat",
-  "image": "/assets/img/recipes/31609.jpg",
-  "time": "35 мин",
-  "rating": "5.0"
- },
- {
   "id": 31746,
   "name": "Салат «нежный»",
   "url": "https://www.edimdoma.ru/retsepty/31746-salat-nezhnyy",
@@ -149,6 +149,14 @@
   "url": "https://www.edimdoma.ru/retsepty/32393-seld-pryanogo-posola-delaem-sami",
   "image": "/assets/img/recipes/32393.jpg",
   "time": null,
+  "rating": "5.0"
+ },
+ {
+  "id": 3648,
+  "name": "Рецепт варенья из мандаринов дольками без кожуры",
+  "url": "https://www.edimdoma.ru/retsepty/3648-retsept-varenya-iz-mandarinov-dolkami-bez-kozhury",
+  "image": "/assets/img/recipes/3648.jpg",
+  "time": "13 ч",
   "rating": "5.0"
  },
  {
@@ -180,14 +188,6 @@
   "name": "Салат «черепашка»",
   "url": "https://www.edimdoma.ru/retsepty/33763-salat-cherepashka",
   "image": "/assets/img/recipes/33763.jpg",
-  "time": "1 ч",
-  "rating": "5.0"
- },
- {
-  "id": 34213,
-  "name": "Блинчики с икрой",
-  "url": "https://www.edimdoma.ru/retsepty/34213-blinchiki-s-ikroy",
-  "image": "/assets/img/recipes/34213.jpg",
   "time": "1 ч",
   "rating": "5.0"
  },
@@ -1006,45 +1006,5 @@
   "image": "/assets/img/recipes/154952.jpg",
   "time": "1 ч",
   "rating": null
- },
- {
-  "id": 1197,
-  "name": "Салат «царский»",
-  "url": "https://www.edimdoma.ru/retsepty/1197-salat-tsarskiy",
-  "image": null,
-  "time": "30 мин",
-  "rating": "5.0"
- },
- {
-  "id": 6327,
-  "name": "Салат \"курица под кайфом\"",
-  "url": "https://www.edimdoma.ru/retsepty/6327-salat-kuritsa-pod-kayfom",
-  "image": null,
-  "time": "15 мин",
-  "rating": "5.0"
- },
- {
-  "id": 7850,
-  "name": "Холодец из куриных лапок с окорочком",
-  "url": "https://www.edimdoma.ru/retsepty/7850-holodets-iz-kurinyh-lapok-s-okorochkom",
-  "image": null,
-  "time": "9 ч",
-  "rating": "5.0"
- },
- {
-  "id": 34439,
-  "name": "Шапка мономаха или гранатовый браслет без свеклы!",
-  "url": "https://www.edimdoma.ru/retsepty/34439-shapka-monomaha-ili-granatovyy-braslet-bez-svekly",
-  "image": null,
-  "time": null,
-  "rating": null
- },
- {
-  "id": 16402,
-  "name": "Салат \"козёл в огороде\"",
-  "url": "https://www.edimdoma.ru/retsepty/16402-salat-kozyol-v-ogorode",
-  "image": null,
-  "time": null,
-  "rating": "5.0"
  }
 ]
