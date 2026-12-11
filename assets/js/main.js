@@ -15,6 +15,7 @@
 
   initRecipes();
   initCountdown();
+  initVideo();
 
   // ---------------------------------------------------------------------------
   // «Лучшие новогодние рецепты»: данные из /assets/data/recipes.json
@@ -170,5 +171,64 @@
 
     render();
     timer = setInterval(render, 1000);
+  }
+
+  // ---------------------------------------------------------------------------
+  // «Новогоднее видео»: ролики VK Видео играют прямо на странице.
+  // До клика показываем свою обложку (плеер VK не грузится — страница остаётся лёгкой).
+  // Клик по большой карточке или по ролику справа — встроенный плеер VK в большом окне.
+  // Без JS / при Ctrl-, Cmd-клике ссылки открывают ролик на vkvideo.ru в новой вкладке.
+  // ---------------------------------------------------------------------------
+  function initVideo() {
+    var player = document.getElementById('video-player');
+    if (!player) return;
+    var links = Array.prototype.slice.call(document.querySelectorAll('#video a[data-vk-id]'));
+    var frame = null;
+    var ACTIVE = ['bg-forest-dark', 'border-warm-gold'];
+
+    function src(oid, id) {
+      return 'https://vkvideo.ru/video_ext.php?oid=' + encodeURIComponent(oid) +
+        '&id=' + encodeURIComponent(id) + '&hd=2&autoplay=1';
+    }
+
+    function play(link) {
+      var oid = link.getAttribute('data-vk-oid');
+      var id = link.getAttribute('data-vk-id');
+      var title = link.querySelector('img') ? link.querySelector('img').alt : 'Видео';
+      if (!frame) {
+        // Заменяем обложку-ссылку на контейнер с плеером тех же размеров (iframe нельзя класть внутрь <a>).
+        var box = document.createElement('div');
+        box.className = 'relative block flex-1 min-h-[340px] rounded-md overflow-hidden border border-outline-variant bg-burgundy-dark';
+        frame = document.createElement('iframe');
+        frame.className = 'absolute inset-0 w-full h-full';
+        frame.setAttribute('allow', 'autoplay; encrypted-media; fullscreen; picture-in-picture; screen-wake-lock');
+        frame.setAttribute('allowfullscreen', '');
+        frame.setAttribute('frameborder', '0');
+        box.appendChild(frame);
+        player.replaceWith(box);
+        player = box;
+      }
+      frame.title = title;
+      frame.src = src(oid, id);
+
+      links.forEach(function (l) {
+        var on = l.getAttribute('data-vk-id') === id && l.id !== 'video-player';
+        ACTIVE.forEach(function (c) { l.classList.toggle(c, on); });
+        if (on) l.setAttribute('aria-current', 'true'); else l.removeAttribute('aria-current');
+      });
+
+      var r = player.getBoundingClientRect();
+      if (r.top < 56 || r.bottom > window.innerHeight) {
+        player.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    }
+
+    links.forEach(function (link) {
+      link.addEventListener('click', function (ev) {
+        if (ev.button !== 0 || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;
+        ev.preventDefault();
+        play(link);
+      });
+    });
   }
 })();

@@ -54,7 +54,7 @@ npm run images      # подставить локальные картинки �
 
 ## Изображения — ⚠️ пока внешние ссылки
 
-Оставшиеся картинки Stitch (hero и видео) — по ссылкам. Stitch отдаёт картинки по ссылкам `lh3.googleusercontent.com/aida/...`. **Они доступны только после входа в
+Оставшаяся картинка Stitch (hero) — по ссылкам. Stitch отдаёт картинки по ссылкам `lh3.googleusercontent.com/aida/...`. **Они доступны только после входа в
 Google-аккаунт владельца проекта Stitch** (без авторизации — редирект на accounts.google.com), поэтому
 скачать их автоматически не удалось, и у посетителей без этого входа картинки будут битыми.
 
@@ -66,11 +66,6 @@ Google-аккаунт владельца проекта Stitch** (без авт�
 | # | Файл | alt | Исходная ссылка Stitch |
 |---|---|---|---|
 | 1 | `hero.jpg` | Праздничный новогодний стол со свечами, еловыми ветвями и золотыми украшениями | https://lh3.googleusercontent.com/aida/ALJJyrD0tWf5ZQvYpChGU-sZRh-6rK_cxaGWG8S3HgjeIdmimA4-a19ueu5yrbm1NtrP8qwKyJkghImpEpZhdrsZB3Cv8N8us6S82FgueVGRxA5kZdaiYHhXySEFV42WwKE7xgIsvuNvCpFiMI62GJRTk61e-t_7unG9etR_Y5TvtyW01dnQVszboTbNOoutHQzrQLlirgUfCeYhjs1kxBMU1aiScGd0HgylgVLRnrFO2PPxtCNiIp8zj_y8iQKvNas |
-| 18 | `video-utka-s-yablokami.jpg` | Секреты идеальной утки с яблоками и хрустящей корочкой | https://lh3.googleusercontent.com/aida/ALJJyrCkepk6ksyObNhhn0iq8gP9MQQAPs8n1JMwC6QnIO18T6cBdblNsFyw3EVBY0_JFN8U0-cJmBO52oPy01Iwk1EUJbDc7B9MLJlGpRWQJ1mUzuNVRh0jUzgTB998YK3IvcNTKst_iURqwmFVx2Kbl7Wa7vMnj7AlF3JAiVVMEVxVQUD74yELTgG2fRmqbX-cDikVEdCeMuHBst96efhOhfQlXLt-JXEqFwPQLiKQE5tSLGvfsFUPRgmVOA |
-| 19 | `video-imbirnoe-pechenye.jpg` | Роспись имбирного печенья | https://lh3.googleusercontent.com/aida/ALJJyrDYZpi2vRz9BQY8GugcDoTeTGPhWWJg3KxzltsqNev1I3mnU4gAFkfx0aZs6uNu8EDKzLp5J8drVMKO_tRGHfqZoyPiAm1PazghHogQz-R1HdS15wy5fQtOBzYwBqAJ_CLeUTKvfPOkb6XyD2P1TFGswSy-23l_PNTf4nfKz8_NgA5yMX1Yi5wH_ixbpQaJEcUwUQVUpKbZLjxMUJQMEoWNBxGeEyqaeB7-d7YvNeLJlBnzNDeSFRs |
-| 20 | `video-kokteyli-s-igristym.jpg` | Новогодние коктейли и игристое | https://lh3.googleusercontent.com/aida/ALJJyrAgoOFx4Lgz9yFA8YWm9ggBNbSfWYK42Y5ONomnMVS9B3nqDImgemRbjW71O9wCYUEbadhFrjJhDJzlP0zjzAaoEarCssBzSUEEpHtsKDv9Pd3hpM9-t2qKGFxCrjR4ilZ5lJiz6eqLN-DD09O2NT93J0U_cDggUKnx_g_FDCwNHFP1Wt8lF1n-kkgNNWevI2AcBW2Q1BXNN02AuSsE0SvvDqGAfQ1pJW-AjMb_pPKuzwz8Fvn1D9Ud |
-| 21 | `video-medovik.jpg` | Домашний медовик без раскатки | https://lh3.googleusercontent.com/aida/ALJJyrDqsVticKhty2bonTXa9HOLBKlPb7SQsvmPxYLhMSq3V61r-kPX1--SejFjiHvkXVH0quemyh6aAR0EW8PbLUsA6229lWiy-LtBopNPy-wL56Z9aep-PYGAr8fUmjArFDttS2GYZAYXTWnXj4IRIp6L0nB6K2a1p1GGyXWm_9TFzd-ojtDLQ3zSqpkbFSW6WIVRYXW7OMC8OeyZp17E-gJ1xXdrv1j5nti1V7gZMxzV0Rt2LXaDK9c |
-| 22 | `video-domashniy-sous.jpg` | Домашний майонез для оливье | https://lh3.googleusercontent.com/aida/ALJJyrCXdN6z3rUQyWf1YDY-kvqhSIX9ztJ2qn77lYOx77d3cZrh7VlkQzxVO90PiBCWLo1l0aJJ78TEpOVkVWToHCLiiCLjvNPphKa1tQ9_TvM_SbmnFn39h5h4JQEsBupX2fsPvYeQS742YBc-j-kD9y_AyI48lgl0p7CCfUglRgsMSIZZB91smBIeQ3fscCMk8zSmXbczoIqclRaUPuB7XsmBMjY6uRYOhPC9yu3gUhVawr2csPpqo1Y7 |
 
 ## Ссылки-заглушки, которые нужно связать с реальными URL edimdoma.ru
 
@@ -116,15 +111,27 @@ Google-аккаунт владельца проекта Stitch** (без авт�
 
 Все ссылки на edimdoma.ru (теги, рецепты, статьи) открываются в новой вкладке (`target="_blank" rel="noopener"`); якоря навигации по странице — в той же.
 
-### Видео (блок «Новогоднее видео»)
+### Видео — ✅ связаны, играют на странице
 
-| Строка в index.html | Сейчас | Элемент |
-|---|---|---|
-| 529 | `#video` | Секреты идеальной утки с яблоками и хрустящей корочкой |
-| 549 | `#video` | Роспись имбирного печенья глазурью |
-| 563 | `#video` | Три праздничных коктейля с игристым |
-| 577 | `#video` | Домашний медовик: тонкие коржи за 20 минут |
-| 591 | `#video` | Идеальный домашний соус для зимних салатов |
+Ролики VK Видео (сообщество «Едим Дома», oid -17079934). Обложки, названия и длительность — из embed-плеера VK,
+обложки сохранены локально в `assets/img/video/` (ссылки vkuserphoto подписаны и могут меняться).
+
+| Место | Ролик | Ссылка | Длит. |
+|---|---|---|---|
+| большой плеер | Рецепты легких и вкусных салатов от Юлии Высоцкой | https://vkvideo.ru/video-17079934_456241550 | 36:34 |
+| список, 1 | Шоколадное печенье на Новый год (6+) | https://vkvideo.ru/video-17079934_456241236 | 08:15 |
+| список, 2 | Быстрые сырные закуски к новогоднему столу (6+) | https://vkvideo.ru/video-17079934_456240695 | 11:24 |
+| список, 3 | Новогодний торт с лимонным кремом и меренгой (18+) | https://vkvideo.ru/video-17079934_456241269 | 09:12 |
+| список, 4 | Новогодний шоколадный пирог с имбирными цукатами (18+) | https://vkvideo.ru/video-17079934_456240405 | 08:43 |
+
+Как работает (`initVideo` в `assets/js/main.js`):
+- до клика показывается своя обложка с кнопкой Play — плеер VK не грузится, страница остаётся лёгкой;
+- клик по большой карточке или по ролику справа загружает в большое окно iframe
+  `https://vkvideo.ru/video_ext.php?oid=…&id=…&hd=2&autoplay=1`; выбранный ролик в списке подсвечивается;
+- без JS, а также по Ctrl/Cmd-клику или средней кнопкой ролик открывается на vkvideo.ru в новой вкладке.
+- Названия в списке сокращены (без «от Юлии Высоцкой | #сладкоесолёное №…»), полное — в alt и title плеера.
+  Возрастная маркировка из названий VK (6+, 18+) вынесена в подпись рядом с рубрикой.
+- Перед роликом VK может показать рекламный преролл — это настройка VK, не лендинга.
 
 ### Статьи и новости — ✅ связаны
 
