@@ -1,0 +1,19 @@
+{
+  "name": "edimdoma-ny-2027",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Прототип новогоднего лендинга edimdoma.ru (экспорт Google Stitch)",
+  "scripts": {
+    "build:css": "tailwindcss -c tailwind.config.js -i ./src/input.css -o ./assets/css/styles.css --minify",
+    "build": "npm run build:css && node scripts/build-dist.mjs",
+    "dev": "tailwindcss -c tailwind.config.js -i ./src/input.css -o ./assets/css/styles.css --watch",
+    "start": "serve .",
+    "images": "node scripts/localize-images.mjs"
+  },
+  "devDependencies": {
+    "@tailwindcss/container-queries": "^0.1.1",
+    "@tailwindcss/forms": "^0.5.11",
+    "serve": "^14.2.8",
+    "tailwindcss": "^3.4.19"
+  }
+}
