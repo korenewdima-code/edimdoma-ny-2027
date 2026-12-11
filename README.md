@@ -54,7 +54,7 @@ npm run images      # подставить локальные картинки �
 
 ## Изображения — ⚠️ пока внешние ссылки
 
-Оставшиеся картинки Stitch (hero, видео, статья) — по ссылкам. Stitch отдаёт картинки по ссылкам `lh3.googleusercontent.com/aida/...`. **Они доступны только после входа в
+Оставшиеся картинки Stitch (hero и видео) — по ссылкам. Stitch отдаёт картинки по ссылкам `lh3.googleusercontent.com/aida/...`. **Они доступны только после входа в
 Google-аккаунт владельца проекта Stitch** (без авторизации — редирект на accounts.google.com), поэтому
 скачать их автоматически не удалось, и у посетителей без этого входа картинки будут битыми.
 
@@ -71,7 +71,6 @@ Google-аккаунт владельца проекта Stitch** (без авт�
 | 20 | `video-kokteyli-s-igristym.jpg` | Новогодние коктейли и игристое | https://lh3.googleusercontent.com/aida/ALJJyrAgoOFx4Lgz9yFA8YWm9ggBNbSfWYK42Y5ONomnMVS9B3nqDImgemRbjW71O9wCYUEbadhFrjJhDJzlP0zjzAaoEarCssBzSUEEpHtsKDv9Pd3hpM9-t2qKGFxCrjR4ilZ5lJiz6eqLN-DD09O2NT93J0U_cDggUKnx_g_FDCwNHFP1Wt8lF1n-kkgNNWevI2AcBW2Q1BXNN02AuSsE0SvvDqGAfQ1pJW-AjMb_pPKuzwz8Fvn1D9Ud |
 | 21 | `video-medovik.jpg` | Домашний медовик без раскатки | https://lh3.googleusercontent.com/aida/ALJJyrDqsVticKhty2bonTXa9HOLBKlPb7SQsvmPxYLhMSq3V61r-kPX1--SejFjiHvkXVH0quemyh6aAR0EW8PbLUsA6229lWiy-LtBopNPy-wL56Z9aep-PYGAr8fUmjArFDttS2GYZAYXTWnXj4IRIp6L0nB6K2a1p1GGyXWm_9TFzd-ojtDLQ3zSqpkbFSW6WIVRYXW7OMC8OeyZp17E-gJ1xXdrv1j5nti1V7gZMxzV0Rt2LXaDK9c |
 | 22 | `video-domashniy-sous.jpg` | Домашний майонез для оливье | https://lh3.googleusercontent.com/aida/ALJJyrCXdN6z3rUQyWf1YDY-kvqhSIX9ztJ2qn77lYOx77d3cZrh7VlkQzxVO90PiBCWLo1l0aJJ78TEpOVkVWToHCLiiCLjvNPphKa1tQ9_TvM_SbmnFn39h5h4JQEsBupX2fsPvYeQS742YBc-j-kD9y_AyI48lgl0p7CCfUglRgsMSIZZB91smBIeQ3fscCMk8zSmXbczoIqclRaUPuB7XsmBMjY6uRYOhPC9yu3gUhVawr2csPpqo1Y7 |
-| 23 | `article-servirovka-stola.jpg` | Сервировка новогоднего стола при свечах | https://lh3.googleusercontent.com/aida/ALJJyrBZKw6rrNn7_r7iftHJD6Qm7O-tvbYKHdTa5osr0hcYhttv2R3uGMUCeVP3zVmRtKKhcyG_H7DrjXZzSqI_KQTgklR-qbC8XLJC9a3gU_ft6RNcFyYtjDadINgLyN8gyMIIoL-BnzRuAt0-7L18Ka6Z7dj2-tQ-aIr4Svf2AuAf8C6GKnJ7PERWdVMDu0JmZf0IDU92dZxK_o_BUhgDhbIX33tBn-BQ4MUBsODIKay5EAdOVQNzHt9ooXfj |
 
 ## Ссылки-заглушки, которые нужно связать с реальными URL edimdoma.ru
 
@@ -115,7 +114,7 @@ Google-аккаунт владельца проекта Stitch** (без авт�
 Обложки выбраны вручную из рецептов тега (первые фото на страницах тегов часто не по теме или рекламные).
 У «Выпечки» сайт отдаёт ровно 10 000 — похоже на верхний предел счётчика, а не на точное число.
 
-Все ссылки на edimdoma.ru (теги и карточки рецептов) открываются в новой вкладке (`target="_blank" rel="noopener"`); якоря навигации по странице — в той же.
+Все ссылки на edimdoma.ru (теги, рецепты, статьи) открываются в новой вкладке (`target="_blank" rel="noopener"`); якоря навигации по странице — в той же.
 
 ### Видео (блок «Новогоднее видео»)
 
@@ -127,16 +126,19 @@ Google-аккаунт владельца проекта Stitch** (без авт�
 | 577 | `#video` | Домашний медовик: тонкие коржи за 20 минут |
 | 591 | `#video` | Идеальный домашний соус для зимних салатов |
 
-### Статьи и новости
+### Статьи и новости — ✅ связаны
 
-| Строка в index.html | Сейчас | Элемент |
-|---|---|---|
-| 645 | `#articles` | Читать статью → |
-| 655 | `#articles` | Открыт большой новогодний конкурс рецептов «Едим Дома» |
-| 666 | `#articles` | Что приготовить заранее: чек-лист заготовок за два дня до праздника |
-| 677 | `#articles` | Как выбрать красную икру к новогоднему столу: советы эксперта |
-| 688 | `#articles` | Специальный зимний выпуск кулинарной школы онлайн |
-| 699 | `#articles` | Пять согревающих безалкогольных напитков для зимних вечеров |
+Даты убраны, у всех статей бейдж «Статья». Название — заголовок H1 статьи, фото — заглавное (og:image, 1200×675),
+у большой карточки ещё и описание (meta description). Для списка фото уменьшены до 480 px (`*-thumb.jpg`).
+
+| Место | Статья | Ссылка | Фото |
+|---|---|---|---|
+| большая карточка | Чем заправить "Цезарь": 3 соуса вместо магазинной заправки — оригинальный, без анчоусов и "на скорую руку" | https://www.edimdoma.ru/jivem_doma/posts/45357-chem-zapravit-tsezar-3-sousa-vmesto-magazinnoy-zapravki-originalnyy-bez-anchousov-i-na-skoruyu-ruku | `assets/img/articles/45357.jpg` |
+| список, 1 | Печем новогоднее печенье: подборка рецептов от «Едим Дома» | https://www.edimdoma.ru/jivem_doma/posts/24307-pechem-novogodnee-pechenie-podborka-retseptov-ot-edim-doma | `assets/img/articles/24307-thumb.jpg` |
+| список, 2 | Секреты приготовления рваной говядины и свинины | https://www.edimdoma.ru/jivem_doma/posts/32264-sekrety-prigotovleniya-rvanoy-govyadiny-i-svininy | `assets/img/articles/32264-thumb.jpg` |
+| список, 3 | Традиционные блюда для новогоднего стола | https://www.edimdoma.ru/jivem_doma/posts/23796-traditsionnye-blyuda-dlya-novogodnego-stola | `assets/img/articles/23796-thumb.jpg` |
+| список, 4 | Готовим утку в духовке: 10 лучших рецептов от «Едим Дома» | https://www.edimdoma.ru/jivem_doma/posts/23222-gotovim-utku-v-duhovke-10-luchshih-retseptov-ot-edim-doma | `assets/img/articles/23222-thumb.jpg` |
+| список, 5 | Праздничные мясные блюда на Новый год: 20 рецептов от «Едим Дома» | https://www.edimdoma.ru/jivem_doma/posts/21819-prazdnichnye-myasnye-blyuda-na-novyy-god-20-retseptov-ot-edim-doma | `assets/img/articles/21819-thumb.jpg` |
 
 ### Соцсети (подвал)
 
