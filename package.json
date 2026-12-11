@@ -8,7 +8,6 @@
     "build": "npm run build:css && node scripts/build-dist.mjs",
     "dev": "tailwindcss -c tailwind.config.js -i ./src/input.css -o ./assets/css/styles.css --watch",
     "start": "serve .",
-    "images": "node scripts/localize-images.mjs",
     "recipes": "python3 scripts/fetch-recipes.py"
   },
   "devDependencies": {

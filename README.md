@@ -13,15 +13,15 @@
 ├── index.html               главный (и единственный) экран, адаптивный: десктоп + мобилка
 ├── assets/
 │   ├── css/styles.css       собранный Tailwind (минифицирован, генерируется)
-│   ├── js/main.js           мобильное меню, таймер, подгрузка рецептов
+│   ├── js/main.js           мобильное меню, таймер, подгрузка рецептов, плеер VK
 │   ├── data/recipes.json    данные рецептов (npm run recipes)
-│   └── img/                 локальные изображения (см. «Изображения»)
+│   └── img/                 изображения (см. «Изображения»)
 ├── src/input.css            точка входа Tailwind
 ├── tailwind.config.js       тема, перенесённая из inline tailwind.config экспорта
+├── data/recipe-urls.txt     список рецептов для блока «Лучшие новогодние рецепты»
 ├── scripts/
-│   ├── build-dist.mjs       копирует сайт в dist/ для Vercel
-│   ├── images.json          соответствие «имя файла → исходная ссылка Stitch»
-│   └── localize-images.mjs  подменяет внешние ссылки на локальные файлы
+│   ├── build-dist.mjs       копирует сайт в dist/ для Vercel (+ ?v=хеш для CSS/JS)
+│   └── fetch-recipes.py     собирает assets/data/recipes.json и фото рецептов
 ├── robots.txt
 ├── vercel.json
 └── package.json
@@ -34,7 +34,6 @@ npm ci              # установка
 npm run build       # Tailwind → assets/css/styles.css (minify) + копия сайта в dist/
 npm run dev         # пересборка CSS при изменениях
 npm start           # локальный сервер (serve .) → http://localhost:3000
-npm run images      # подставить локальные картинки вместо ссылок Stitch
 ```
 
 ## Сборка и деплой
@@ -52,20 +51,19 @@ npm run images      # подставить локальные картинки �
   нужно класть под новым именем. `/assets/data/*` (список рецептов) не кэшируется.
 - Проект на Vercel: `edimdoma-ny-2027`.
 
-## Изображения — ⚠️ пока внешние ссылки
+## Изображения
 
-Оставшаяся картинка Stitch (hero) — по ссылкам. Stitch отдаёт картинки по ссылкам `lh3.googleusercontent.com/aida/...`. **Они доступны только после входа в
-Google-аккаунт владельца проекта Stitch** (без авторизации — редирект на accounts.google.com), поэтому
-скачать их автоматически не удалось, и у посетителей без этого входа картинки будут битыми.
+Все картинки лежат локально в `assets/img/` — внешних ссылок Stitch (`lh3.googleusercontent.com`, требовали входа в Google) не осталось.
 
-Как исправить:
-1. Скачайте картинки из Stitch (или откройте ссылки ниже в браузере, где вы вошли в Google, и сохраните).
-2. Положите их в `assets/img/` с именами из таблицы (расширение может быть `.jpg`, `.png` или `.webp`).
-3. `npm run images && npm run build`, затем закоммитьте и задеплойте.
+| Папка | Что | Источник |
+|---|---|---|
+| `hero.jpg` | фон первого экрана | заглавное фото статьи 23796 «Традиционные блюда для новогоднего стола» |
+| `tags/` | обложки подборок | фото рецептов из тегов edimdoma.ru |
+| `recipes/` | фото рецептов | `npm run recipes` |
+| `articles/` | заглавные фото статей (+ `-thumb` 480 px) | og:image статей |
+| `video/` | обложки роликов (+ `-thumb` 480 px) | embed-плеер VK Видео |
 
-| # | Файл | alt | Исходная ссылка Stitch |
-|---|---|---|---|
-| 1 | `hero.jpg` | Праздничный новогодний стол со свечами, еловыми ветвями и золотыми украшениями | https://lh3.googleusercontent.com/aida/ALJJyrD0tWf5ZQvYpChGU-sZRh-6rK_cxaGWG8S3HgjeIdmimA4-a19ueu5yrbm1NtrP8qwKyJkghImpEpZhdrsZB3Cv8N8us6S82FgueVGRxA5kZdaiYHhXySEFV42WwKE7xgIsvuNvCpFiMI62GJRTk61e-t_7unG9etR_Y5TvtyW01dnQVszboTbNOoutHQzrQLlirgUfCeYhjs1kxBMU1aiScGd0HgylgVLRnrFO2PPxtCNiIp8zj_y8iQKvNas |
+Фавиконы подключены ссылками на edimdoma.ru (`https://www.edimdoma.ru/new/favicon-*.png`, `apple-touch-icon-*.png`).
 
 ## Ссылки-заглушки, которые нужно связать с реальными URL edimdoma.ru
 
@@ -147,20 +145,15 @@ Google-аккаунт владельца проекта Stitch** (без авт�
 | список, 4 | Готовим утку в духовке: 10 лучших рецептов от «Едим Дома» | https://www.edimdoma.ru/jivem_doma/posts/23222-gotovim-utku-v-duhovke-10-luchshih-retseptov-ot-edim-doma | `assets/img/articles/23222-thumb.jpg` |
 | список, 5 | Праздничные мясные блюда на Новый год: 20 рецептов от «Едим Дома» | https://www.edimdoma.ru/jivem_doma/posts/21819-prazdnichnye-myasnye-blyuda-na-novyy-god-20-retseptov-ot-edim-doma | `assets/img/articles/21819-thumb.jpg` |
 
-### Соцсети (подвал)
+### Соцсети (подвал) — ✅
 
-| Строка в index.html | Сейчас | Элемент |
-|---|---|---|
-| 737 | `#top` | ВКонтакте |
-| 740 | `#top` | Telegram |
-| 743 | `#top` | YouTube |
+Оставлена только иконка ВКонтакте → https://vk.ru/edimdoma_ru (в новой вкладке). Telegram и YouTube убраны.
 
 ### Элементы, которые вообще не являются ссылками, но должны ими стать
 
 | Где | Элемент | Что нужно |
 |---|---|---|
 | Блок «Лучшие новогодние рецепты» | Кнопка «Все новогодние рецепты» (`<button>`) | Заменить на `<a>` на новогодний тег/подборку |
-| Шапка | Кнопка «Поиск рецептов» | Повесить переход на поиск edimdoma.ru |
 
 ## Блок «Лучшие новогодние рецепты»
 
@@ -185,6 +178,9 @@ Google-аккаунт владельца проекта Stitch** (без авт�
 
 ## Что изменено относительно экспорта Stitch
 
+- Шапка: убрана кнопка поиска (лупа). Подвал: только иконка ВКонтакте, «© 2026-2027 edimdoma.ru».
+- Фавиконы edimdoma.ru, фон hero — локальное фото вместо ссылки Stitch.
+
 - `cdn.tailwindcss.com` + inline `tailwind.config` → `tailwind.config.js` + собранный `assets/css/styles.css`.
 - Добавлены `meta robots noindex, nofollow`, `meta description`, `preconnect` к Google Fonts.
   `lang="ru"` и `<title>` в экспорте уже были правильные.
@@ -199,11 +195,10 @@ Google-аккаунт владельца проекта Stitch** (без авт�
 
 ## Замечания по вёрстке (не исправлялись)
 
-- «Все новогодние рецепты» и «Поиск» — кнопки без действия (см. выше).
+- «Все новогодние рецепты» — кнопка без действия (см. выше).
 - Подгрузка рецептов при скролле стоит в середине лендинга: пока список не догружен до конца (131 карточка, ~17 пачек), до блоков «Видео» и «Статьи» скроллом не дойти — только через навигацию.
-- Ссылки соцсетей и «О проекте» ведут на `#top`.
+- «О проекте» в подвале ведёт на `#top`.
 - Иконки Material Symbols грузятся всем шрифтом (variable, ~300 КБ+) ради ~10 иконок, с `display=block`:
   до загрузки шрифта иконки невидимы. При переносе в Next.js лучше заменить на SVG.
 - У `<img>` нет `width`/`height` — возможен сдвиг макета при загрузке (контейнеры с `aspect-*` его в основном гасят).
 - Логотип в шапке/подвале — иконка `auto_awesome` + текст, не настоящий логотип «Едим Дома».
-- `© 2026` в подвале — к запуску после Нового года стоит обновить.
