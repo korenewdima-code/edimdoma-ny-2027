@@ -1,0 +1,167 @@
+{
+  "url": "http://localhost:4174/novyj-god",
+  "sizes": {
+    "html": 35845,
+    "css": 0,
+    "js": 1608,
+    "cssInline": 5912
+  },
+  "mobile": {
+    "score": 99,
+    "fcp": 1206.0319,
+    "lcp": 1881.0319,
+    "cls": 0,
+    "tbt": 0,
+    "si": 1206.0319,
+    "totalBytes": 404382,
+    "byType": {
+      "html": 30553,
+      "css": 0,
+      "js": 1909,
+      "img": 276592,
+      "fonts": 92579,
+      "other": 2749
+    },
+    "requests": 24,
+    "requestsBeforeLcp": 22,
+    "bytesBeforeLcp": 378264,
+    "thirdPartyBeforeLcp": [],
+    "lcpElement": "main#top > section.relative > picture.contents > img.absolute — <img src=\"http://localhost:4174/novyj-god/assets/img/hero-m.6cba3b6d.750.avif\" width=\"1200\" height=\"675\" alt=\"Праздничный новогодний стол: ф",
+    "top10": [
+      {
+        "url": "/novyj-god/assets/fonts/raleway.7c8767dd.woff2",
+        "type": "fonts",
+        "kb": 34.2
+      },
+      {
+        "url": "/novyj-god/assets/fonts/playfair-display.326dafc2.woff2",
+        "type": "fonts",
+        "kb": 30.7
+      },
+      {
+        "url": "/novyj-god",
+        "type": "html",
+        "kb": 29.8
+      },
+      {
+        "url": "/novyj-god/assets/img/hero-m.6cba3b6d.750.avif",
+        "type": "img",
+        "kb": 25.8
+      },
+      {
+        "url": "/novyj-god/assets/img/recipes/34213.9d6044ef.580.avif",
+        "type": "img",
+        "kb": 23.2
+      },
+      {
+        "url": "/novyj-god/assets/img/tags/gus-v-duhovke.5cb86f9c.400.avif",
+        "type": "img",
+        "kb": 21.8
+      },
+      {
+        "url": "/novyj-god/assets/img/tags/olivie.405ffc96.400.avif",
+        "type": "img",
+        "kb": 21.6
+      },
+      {
+        "url": "/novyj-god/assets/img/recipes/15754.276805d5.580.avif",
+        "type": "img",
+        "kb": 21.1
+      },
+      {
+        "url": "/novyj-god/assets/img/recipes/31609.c0c6a9ac.580.avif",
+        "type": "img",
+        "kb": 19.4
+      },
+      {
+        "url": "/novyj-god/assets/img/tags/vypechka.a0337d81.400.avif",
+        "type": "img",
+        "kb": 18.7
+      }
+    ],
+    "runs": [
+      100,
+      99,
+      99
+    ]
+  },
+  "desktop": {
+    "score": 100,
+    "fcp": 290.1908,
+    "lcp": 489.3008,
+    "cls": 0,
+    "tbt": 0,
+    "si": 290.1908,
+    "totalBytes": 498862,
+    "byType": {
+      "html": 30553,
+      "css": 0,
+      "js": 1909,
+      "img": 371072,
+      "fonts": 92579,
+      "other": 2749
+    },
+    "requests": 31,
+    "requestsBeforeLcp": 22,
+    "bytesBeforeLcp": 351165,
+    "thirdPartyBeforeLcp": [],
+    "lcpElement": "main#top > section.relative > picture.contents > img.absolute — <img src=\"http://localhost:4174/novyj-god/assets/img/hero.15b7560c.1200.avif\" width=\"1200\" height=\"675\" alt=\"Праздничный новогодний стол: фа",
+    "top10": [
+      {
+        "url": "/novyj-god/assets/img/hero.15b7560c.1200.avif",
+        "type": "img",
+        "kb": 42.9
+      },
+      {
+        "url": "/novyj-god/assets/img/video/456241550.8f9c9577.1024.avif",
+        "type": "img",
+        "kb": 36.3
+      },
+      {
+        "url": "/novyj-god/assets/fonts/raleway.7c8767dd.woff2",
+        "type": "fonts",
+        "kb": 34.2
+      },
+      {
+        "url": "/novyj-god/assets/fonts/playfair-display.326dafc2.woff2",
+        "type": "fonts",
+        "kb": 30.7
+      },
+      {
+        "url": "/novyj-god",
+        "type": "html",
+        "kb": 29.8
+      },
+      {
+        "url": "/novyj-god/assets/img/tags/gus-v-duhovke.5cb86f9c.400.avif",
+        "type": "img",
+        "kb": 21.8
+      },
+      {
+        "url": "/novyj-god/assets/img/recipes/16559.da30d2a7.400.avif",
+        "type": "img",
+        "kb": 21.7
+      },
+      {
+        "url": "/novyj-god/assets/img/tags/olivie.405ffc96.400.avif",
+        "type": "img",
+        "kb": 21.6
+      },
+      {
+        "url": "/novyj-god/assets/img/tags/vypechka.a0337d81.400.avif",
+        "type": "img",
+        "kb": 18.7
+      },
+      {
+        "url": "/novyj-god/assets/img/recipes/15976.73092378.400.avif",
+        "type": "img",
+        "kb": 18.6
+      }
+    ],
+    "runs": [
+      100,
+      100,
+      100
+    ]
+  }
+}

@@ -77,8 +77,10 @@ ok((meta('property', 'og:image') || '').startsWith(cfg.CANONICAL_URL + '/'), 'og
 
 // --- структура ---
 ok((html.match(/<h1[\s>]/g) || []).length === 1, 'h1 должен быть ровно один');
-ok(!/<img(?![^>]*\balt="[^"]+")[^>]*>/.test(html), 'есть img без alt');
-ok(!/<img(?![^>]*\bwidth=)[^>]*>/.test(html), 'есть img без width/height');
+// пиксель Метрики в <noscript> — служебный, alt="" для него правильный
+const imgHtml = html.replace(/<img src="https:\/\/mc\.yandex\.ru\/watch\/[^>]*>/g, '');
+ok(!/<img(?![^>]*\balt="[^"]+")[^>]*>/.test(imgHtml), 'есть img без alt');
+ok(!/<img(?![^>]*\bwidth=)[^>]*>/.test(imgHtml), 'есть img без width/height');
 ok(!/rel="[^"]*nofollow/.test(html), 'есть rel=nofollow');
 ok(/<nav aria-label="Хлебные крошки"/.test(html), 'нет хлебных крошек');
 for (const m of html.matchAll(/(?:src|href|srcset|imagesrcset)="([^"]+)"/g)) {

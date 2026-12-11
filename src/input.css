@@ -1,9 +1,30 @@
+/* Шрифты: свои woff2 (scripts/make-fonts.py) + метрические фолбэки */
+@import "./fonts.css";
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@layer components {
+  /* Иконки — inline SVG-спрайт (вместо шрифта Material Symbols). Размер — от font-size, как у шрифта: 24px по умолчанию */
+  .icon { display: inline-block; width: 1em; height: 1em; font-size: 24px; fill: currentColor; vertical-align: middle; flex-shrink: 0; }
+}
 
 /* Рецепты: все карточки в HTML; с JS часть скрыта до прокрутки (assets/js/main.js) */
 .js .recipe-deferred { display: none; }
 .recipes-sentinel { display: none; }
 .js .recipes-sentinel { display: flex; }
 .js .recipes-sentinel[hidden] { display: none; }
+
+/* Секции ниже первого экрана браузер не верстает, пока к ним не прокрутили */
+#recipes, #video, #articles, #about { content-visibility: auto; contain-intrinsic-size: auto 900px; }
+body > footer { content-visibility: auto; contain-intrinsic-size: auto 360px; } /* и латинский subset шрифта («edimdoma.ru») не грузится до прокрутки */
+/* Пока секция не отрисована, lazy-картинки в ней не грузятся — не отнимают канал у hero на медленном 4G */
+
+/* Таймер: моноширинные цифры, ширина не прыгает при смене значения */
+#ny-countdown { font-variant-numeric: tabular-nums; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+  .group:hover .group-hover\:scale-105, .group:hover .group-hover\:scale-110, .hover\:-translate-y-0\.5:hover { transform: none !important; }
+}

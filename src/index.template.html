@@ -5,13 +5,14 @@
 {{HEAD}}
 </head>
 <body class="bg-surface text-on-surface font-body min-h-screen flex flex-col antialiased">
+  {{ICON_SPRITE}}
 
   <!-- 1. Header -->
   <header class="sticky top-0 z-40 bg-primary text-on-primary border-b border-outline-variant">
     <div class="max-w-7xl mx-auto px-gutter-lg lg:px-page-margin h-14 flex items-center justify-between gap-gutter-lg">
       <a href="#top" class="flex items-center gap-gutter-sm group" aria-label="Едим Дома — в начало страницы">
         <span class="w-7 h-7 rounded-full border border-outline-variant flex items-center justify-center text-warm-gold">
-          <span class="material-symbols-outlined text-label-lg" aria-hidden="true">auto_awesome</span>
+          <svg class="icon text-label-lg" aria-hidden="true"><use href="#i-auto_awesome"></use></svg>
         </span>
         <span class="font-display text-title-lg text-on-primary tracking-normal" data-design-text-token="title-lg">Едим Дома</span>
       </a>
@@ -25,7 +26,7 @@
 
       <div class="flex items-center gap-gutter-sm">
         <button id="mobile-menu-toggle" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobile-nav" class="md:hidden inline-flex items-center justify-center w-8 h-8 rounded-full border border-outline-variant text-warm-gold bg-primary transition-colors duration-state-change ease-state-change hover:bg-forest-dark focus-visible:outline focus-visible:outline-2 focus-visible:outline-warm-gold">
-          <span class="material-symbols-outlined text-label-lg">menu</span>
+          <svg class="icon text-label-lg" aria-hidden="true"><use href="#i-menu"></use></svg>
         </button>
       </div>
     </div>
@@ -55,7 +56,7 @@
           </h1>
           <div class="flex items-center justify-center gap-gutter-md w-48">
             <span class="h-px flex-1 bg-warm-gold"></span>
-            <span class="material-symbols-outlined text-label-lg text-warm-gold" aria-hidden="true">star</span>
+            <svg class="icon text-label-lg text-warm-gold" aria-hidden="true"><use href="#i-star"></use></svg>
             <span class="h-px flex-1 bg-warm-gold"></span>
           </div>
           <p class="font-body text-body-md sm:text-body-lg text-gold-light text-pretty max-w-2xl" data-design-text-token="body-lg">
@@ -65,8 +66,8 @@
 
         <!-- Enlarged countdown widget -->
         <div class="inline-flex items-center gap-gutter-xs sm:gap-gutter-md px-gutter-sm sm:px-gutter-xl py-gutter-sm sm:py-gutter-md rounded-md border-2 border-outline-variant bg-forest-dark/90 text-gold-light">
-          <span class="material-symbols-outlined text-title-md sm:text-headline-md text-warm-gold shrink-0" aria-hidden="true">schedule</span>
-          <span id="ny-countdown" class="font-headline text-title-md sm:text-headline-md tabular-nums" aria-live="off">{{COUNTDOWN}}</span>
+          <svg class="icon text-title-md sm:text-headline-md text-warm-gold shrink-0" aria-hidden="true"><use href="#i-schedule"></use></svg>
+          <span id="ny-countdown" class="inline-block min-w-[16em] text-center font-headline text-title-md sm:text-headline-md tabular-nums" aria-live="off">{{COUNTDOWN}}</span>
         </div>
       </div>
     </section>
@@ -197,7 +198,7 @@
     <div class="max-w-7xl mx-auto px-gutter-lg lg:px-page-margin py-gutter-xl flex flex-col md:flex-row items-center justify-between gap-gutter-lg">
       <div class="flex items-center gap-gutter-sm">
         <span class="w-8 h-8 rounded-full border border-outline-variant flex items-center justify-center text-warm-gold">
-          <span class="material-symbols-outlined text-title-md" aria-hidden="true">auto_awesome</span>
+          <svg class="icon text-title-md" aria-hidden="true"><use href="#i-auto_awesome"></use></svg>
         </span>
         <div>
           <span class="font-display text-title-lg text-on-primary block" data-design-text-token="title-lg">Едим Дома</span>

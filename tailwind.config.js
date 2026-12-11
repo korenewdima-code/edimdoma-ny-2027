@@ -48,12 +48,12 @@ module.exports = {
         'page-margin': '80px',
       },
       fontFamily: {
-        'display': ['"Playfair Display"', 'sans-serif'],
-        'headline': ['"Playfair Display"', 'sans-serif'],
-        'title': ['"Playfair Display"', 'sans-serif'],
-        'body': ['"Raleway"', 'sans-serif'],
-        'label': ['"Raleway"', 'sans-serif'],
-        'mono': ['"Red Hat Mono"', 'monospace'],
+        'display': ['"Playfair Display"', '"Playfair Fallback"', 'serif'],
+        'headline': ['"Playfair Display"', '"Playfair Fallback"', 'serif'],
+        'title': ['"Playfair Display"', '"Playfair Fallback"', 'serif'],
+        'body': ['"Raleway"', '"Raleway Fallback"', 'sans-serif'],
+        'label': ['"Raleway"', '"Raleway Fallback"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', '"Red Hat Mono Fallback"', 'monospace'],
       },
       fontSize: {
         'display-lg': ['56px', { lineHeight: '64px', letterSpacing: '-0.5px', fontWeight: '700' }],

@@ -10,13 +10,16 @@
 //   dist/<PAGE_PATH>/index.html        страница
 //   dist/<PAGE_PATH>/assets/…          CSS, JS, картинки
 //   dist/<PAGE_PATH>/site.webmanifest
-//   dist/sitemap-novyj-god.xml
+//   dist/sitemap-novyj-god-2027.xml
 //
 // Запуск: npm run build (сначала собирается Tailwind CSS).
 import { readFileSync, writeFileSync, mkdirSync, rmSync, existsSync, copyFileSync, statSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { dirname, basename, extname, join } from 'node:path';
 import sharp from 'sharp';
+import { minify } from 'html-minifier-terser';
+import { minify as terser } from 'terser';
+import { createImages } from './images.js';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
@@ -26,15 +29,15 @@ const content = JSON.parse(read('data/content.json'));
 const { SITE_URL, PAGE_PATH, CANONICAL_URL, SITE_NAME } = cfg;
 
 const DIST = join(ROOT, 'dist');
-const OUT = join(DIST, PAGE_PATH);          // dist/novyj-god
+const OUT = join(DIST, PAGE_PATH);          // dist/novyj-god-2027
 const CACHE = join(ROOT, '.cache', 'img');  // локальный кеш перекодированных картинок
 const todos = [];
 
 // ---------- утилиты ----------
 const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const hashOf = (buf, n = 10) => createHash('sha256').update(buf).digest('hex').slice(0, n);
-const abs = (p) => (/^https?:/.test(p) ? p : CANONICAL_URL + p);  // /assets/… → https://www.edimdoma.ru/novyj-god/assets/…
-const url = (p) => PAGE_PATH + p;                                // /assets/… → /novyj-god/assets/…
+const abs = (p) => (/^https?:/.test(p) ? p : CANONICAL_URL + p);  // /assets/… → https://www.edimdoma.ru/novyj-god-2027/assets/…
+const url = (p) => PAGE_PATH + p;                                // /assets/… → /novyj-god-2027/assets/…
 
 function plural(n, one, few, many) {
   const m10 = n % 10, m100 = n % 100;
@@ -64,59 +67,24 @@ function collectTodos(kind, items) {
 }
 
 // ---------- ассеты ----------
-function copyVersioned(p) {
-  const buf = readFileSync(join(ROOT, p));
-  mkdirSync(dirname(join(OUT, p)), { recursive: true });
-  writeFileSync(join(OUT, p), buf);
-  return `${url(p)}?v=${hashOf(buf)}`;
+// Статические файлы — с хешем содержимого в имени (main.3f2a1c9b.js): кеш на год, immutable.
+function copyHashed(p, buf = readFileSync(join(ROOT, p))) {
+  const rel = `${dirname(p)}/${basename(p, extname(p))}.${hashOf(buf, 8)}${extname(p)}`;
+  mkdirSync(dirname(join(OUT, rel)), { recursive: true });
+  writeFileSync(join(OUT, rel), buf);
+  return url(rel);
 }
 
-const imgCache = new Map();
-// Делает WebP нужных ширин и JPG-фолбэк (не шире исходника). Возвращает URL-ы и размеры.
-async function variants(src, widths) {
-  const key = src + '|' + widths.join(',');
-  if (imgCache.has(key)) return imgCache.get(key);
-  const file = join(ROOT, src);
-  const buf = readFileSync(file);
-  const h = hashOf(buf, 8);
-  const meta = await sharp(buf).metadata();
-  const ws = [...new Set(widths.map((w) => Math.min(w, meta.width)))].sort((a, b) => a - b);
-  const dir = dirname(src);
-  const name = basename(src, extname(src));
-  const out = { width: meta.width, height: meta.height, webp: [], jpg: null };
+const { variants, picture } = createImages({ root: ROOT, out: OUT, publicPrefix: PAGE_PATH, cacheDir: CACHE });
 
-  const emit = async (rel, make) => {
-    const cached = join(CACHE, rel);
-    if (!existsSync(cached)) {
-      mkdirSync(dirname(cached), { recursive: true });
-      writeFileSync(cached, await make());
-    }
-    mkdirSync(dirname(join(OUT, rel)), { recursive: true });
-    copyFileSync(cached, join(OUT, rel));
-    return url(rel);
-  };
-
-  for (const w of ws) {
-    const rel = `${dir}/${name}.${h}.${w}.webp`;
-    out.webp.push({ w, url: await emit(rel, () => sharp(buf).resize({ width: w }).webp({ quality: 72, effort: 5 }).toBuffer()) });
-  }
-  const maxW = ws[ws.length - 1];
-  out.jpg = await emit(`${dir}/${name}.${h}.jpg`, () =>
-    sharp(buf).resize({ width: maxW }).jpeg({ quality: 78, mozjpeg: true, progressive: true }).toBuffer());
-  out.jpgWidth = maxW;
-  out.jpgHeight = Math.round((meta.height * maxW) / meta.width);
-  imgCache.set(key, out);
-  return out;
-}
-
-// <picture> с WebP-srcset и JPG-фолбэком. width/height — против CLS.
-async function picture(src, { widths, sizes, alt, cls = '', lazy = true, priority = false }) {
-  const v = await variants(src, widths);
-  const srcset = v.webp.map((x) => `${x.url} ${x.w}w`).join(', ');
-  const loading = lazy ? ' loading="lazy" decoding="async"' : ' decoding="async"';
-  const fp = priority ? ' fetchpriority="high"' : '';
-  return `<picture class="contents"><source type="image/webp" srcset="${srcset}" sizes="${sizes}">` +
-    `<img src="${v.jpg}" width="${v.jpgWidth}" height="${v.jpgHeight}" alt="${esc(alt)}"${loading}${fp} class="${cls}"></picture>`;
+// SVG-спрайт иконок (контуры Material Symbols, вес 400; src/icons.json). Подключается через <use href="#i-…">.
+function iconSprite() {
+  const icons = JSON.parse(read('src/icons.json'));
+  const used = new Set([...read('src/index.template.html').matchAll(/#i-([a-z_-]+)/g), ...read('scripts/build.js').matchAll(/#i-([a-z_-]+)"/g)].map((m) => m[1]));
+  const symbols = [...used].filter((n) => icons[n]).map((n) => `<symbol id="i-${n}" viewBox="0 -960 960 960"><path d="${icons[n]}"/></symbol>`);
+  const missing = [...used].filter((n) => !icons[n]);
+  if (missing.length) throw new Error(`Нет иконок: ${missing.join(', ')}`);
+  return `<svg xmlns="http://www.w3.org/2000/svg" style="display:none">${symbols.join('')}</svg>`;
 }
 
 // ---------- секции ----------
@@ -124,8 +92,8 @@ async function renderCollections(items) {
   const out = [];
   for (const [i, c] of items.entries()) {
     const pic = await picture(c.image, {
-      widths: [320, 580], sizes: '(min-width: 1280px) 290px, (min-width: 1024px) 23vw, 46vw',
-      alt: c.imageAlt, lazy: i >= 4,
+      widths: [400, 580], sizes: '(min-width: 1280px) 290px, (min-width: 1024px) 23vw, 46vw',
+      alt: c.imageAlt, priority: 'low', // lazy + low: не конкурируют с hero (LCP) за канал
       cls: 'w-full h-full object-cover transition-transform duration-surface-enter ease-surface-enter group-hover:scale-105',
     });
     out.push(`          <a href="${esc(c.url)}" target="_blank" rel="noopener" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group relative block aspect-[4/3] rounded-md overflow-hidden border border-outline-variant bg-forest-dark">
@@ -136,7 +104,7 @@ async function renderCollections(items) {
                 <h3 class="font-title text-title-lg text-on-primary" data-design-text-token="title-lg">${esc(c.name)}</h3>
                 <p class="font-label text-label-sm text-gold-light tabular-nums" data-design-text-token="label-sm">${fmtCount(c.count)} ${plural(c.count, 'рецепт', 'рецепта', 'рецептов')}</p>
               </div>
-              <span class="material-symbols-outlined text-warm-gold" aria-hidden="true">arrow_forward</span>
+              <svg class="icon text-warm-gold" aria-hidden="true"><use href="#i-arrow_forward"></use></svg>
             </div>
           </a>`);
   }
@@ -148,15 +116,15 @@ async function renderRecipes(items) {
   const out = [];
   for (const [i, r] of items.entries()) {
     const pic = await picture(r.image, {
-      widths: [290, 580], sizes: '(min-width: 1280px) 280px, (min-width: 1024px) 22vw, (min-width: 640px) 45vw, 92vw',
-      alt: `${r.name} — фото готового блюда`, cls: 'w-full h-full object-cover',
+      widths: [400, 580], sizes: '(min-width: 1280px) 280px, (min-width: 1024px) 22vw, (min-width: 640px) 45vw, 92vw',
+      alt: `${r.name} — фото готового блюда`, cls: 'w-full h-full object-cover', priority: 'low',
     });
     const t = fmtTime(r.totalTime);
     const time = t
-      ? `<div class="flex items-center gap-gutter-md text-on-surface-variant"><span class="inline-flex items-center gap-gutter-xs font-body text-body-md tabular-nums" data-design-text-token="body-md"><span class="material-symbols-outlined text-label-lg" aria-hidden="true">schedule</span><span class="sr-only">Время приготовления: </span>${esc(t)}</span></div>`
+      ? `<div class="flex items-center gap-gutter-md text-on-surface-variant"><span class="inline-flex items-center gap-gutter-xs font-body text-body-md tabular-nums" data-design-text-token="body-md"><svg class="icon text-label-lg" aria-hidden="true"><use href="#i-schedule"></use></svg><span class="sr-only">Время приготовления: </span>${esc(t)}</span></div>`
       : '';
     const rating = r.ratingValue
-      ? `<div class="flex items-center justify-between pt-gutter-sm border-t border-surface-container"><span class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-on-surface tabular-nums" data-design-text-token="label-lg"><span class="material-symbols-outlined text-warm-gold text-label-lg" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">star</span><span class="sr-only">Рейтинг </span>${Number(r.ratingValue).toFixed(1)}</span></div>`
+      ? `<div class="flex items-center justify-between pt-gutter-sm border-t border-surface-container"><span class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-on-surface tabular-nums" data-design-text-token="label-lg"><svg class="icon text-warm-gold text-label-lg" aria-hidden="true"><use href="#i-star-fill"></use></svg><span class="sr-only">Рейтинг </span>${Number(r.ratingValue).toFixed(1)}</span></div>`
       : '';
     const deferred = i >= FIRST_RECIPES ? ' recipe-deferred' : '';
     out.push(`          <article class="recipe-card${deferred} h-full bg-surface-container-high border border-outline-variant rounded-md overflow-hidden flex flex-col transition-transform duration-state-change ease-state-change hover:-translate-y-0.5" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated">
@@ -183,7 +151,7 @@ async function renderVideoMain(v) {
               <div class="absolute inset-0 bg-gradient-to-t from-forest-dark via-forest-dark/60 to-transparent"></div>
               <div class="absolute inset-0 flex items-center justify-center">
                 <span class="w-16 h-16 rounded-full bg-accent text-on-accent flex items-center justify-center border-2 border-gold-light transition-transform duration-state-change ease-state-change group-hover:scale-110">
-                  <span class="material-symbols-outlined text-headline-lg" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">play_arrow</span>
+                  <svg class="icon text-headline-lg" aria-hidden="true"><use href="#i-play_arrow-fill"></use></svg>
                 </span>
               </div>
               <div class="absolute inset-x-0 bottom-0 p-gutter-lg flex flex-col items-start gap-gutter-xs">
@@ -332,20 +300,32 @@ function jsonLd({ page, organization: org, collections, recipes, videos, article
       itemListElement: articles.map((a, i) => ({ '@type': 'ListItem', position: i + 1, url: a.url })),
     },
   ];
-  return JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }, null, 1).replace(/</g, '\\u003c');
+  return JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c');
+}
+
+// ---------- аналитика ----------
+// Яндекс.Метрика (счётчик edimdoma.ru, METRIKA_ID в site.config.json).
+// - Грузится после load + requestIdleCallback: не мешает первому экрану (0 сторонних запросов до LCP).
+// - Параметры — как на edimdoma.ru, включая webvisor (решение заказчика, 12.2026). Вебвизор записывает DOM
+//   и может ухудшать INP на слабых телефонах; грузится после load, поэтому на LCP не влияет.
+// - Только на *.edimdoma.ru: визиты на рабочую копию vercel.app в счётчик сайта не попадают.
+function analyticsSnippet() {
+  const id = cfg.METRIKA_ID;
+  if (!id) return '  <!-- Яндекс.Метрика: не задан METRIKA_ID в site.config.json -->\n';
+  if (!/^\d+$/.test(String(id))) throw new Error('METRIKA_ID должен быть числом');
+  const r = 'https://mc.yandex.ru/metrika/tag.js';
+  return `  <script>/(^|\\.)edimdoma\\.ru$/.test(location.hostname)&&addEventListener('load',function(){(window.requestIdleCallback||setTimeout)(function(){` +
+    `(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();` +
+    `for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r)return}` +
+    `k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})` +
+    `(window,document,'script','${r}','ym');` +
+    `ym(${id},'init',{webvisor:true,clickmap:true,referrer:document.referrer,url:location.href,accurateTrackBounce:true,trackLinks:true})},{timeout:3000})})</script>\n` +
+    `  <noscript><div><img src="https://mc.yandex.ru/watch/${id}" width="1" height="1" style="position:absolute;left:-9999px" alt=""></div></noscript>\n`;
 }
 
 // ---------- <head> ----------
 function renderHead(page, assets, ld) {
   const og = assets.og;
-  // Только нужные начертания; Google Fonts сам отдаёт кириллический subset через unicode-range.
-  const fonts = 'https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&amp;family=Raleway:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@500&amp;display=swap';
-  // Material Symbols: только 6 используемых иконок (icon_names), а не весь шрифт
-  const icons = 'https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0..1,0&amp;icon_names=arrow_forward,auto_awesome,menu,play_arrow,schedule,star&amp;display=block';
-  // Шрифты грузятся без блокировки отрисовки: текст сразу виден системным шрифтом (font-display: swap)
-  const asyncCss = (href, after = '') => `<link rel="preload" as="style" href="${href}" onload="this.onload=null;this.rel='stylesheet';${after}">\n  <noscript><link rel="stylesheet" href="${href}"></noscript>`;
-  // Иконки-лигатуры прячем, пока не загрузился их шрифт (иначе мелькнут слова вроде «arrow_forward»)
-  const showIcons = `var d=document.documentElement;document.fonts.load('24px &quot;Material Symbols Outlined&quot;','star').then(function(){d.classList.add('icons')},function(){d.classList.add('icons')})`;
   return `  <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>${esc(page.title)}</title>
@@ -355,10 +335,11 @@ function renderHead(page, assets, ld) {
   <meta name="theme-color" content="${cfg.THEME_COLOR}">
   <meta name="format-detection" content="telephone=no">
 
-  <!-- Иконки: файлы edimdoma.ru (favicon.svg на сайте нет — TODO) -->
-  <link rel="icon" href="${SITE_URL}/favicon.ico" sizes="any">
-  <link rel="icon" type="image/png" sizes="32x32" href="${SITE_URL}/new/favicon-32x32.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="${SITE_URL}/new/apple-touch-icon-180x180.png">
+  <!-- Иконки: файлы самого edimdoma.ru, корневые пути — тот же домен, без лишнего соединения
+       (на vercel.app их отдаёт rewrite из vercel.json). favicon.svg на сайте нет — TODO -->
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/new/favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/new/apple-touch-icon-180x180.png">
   <link rel="manifest" href="${url('/site.webmanifest')}">
 
   <!-- Open Graph: VK, Telegram, OK, Facebook -->
@@ -382,18 +363,14 @@ function renderHead(page, assets, ld) {
   <meta name="twitter:image" content="${og.url}">
   <meta name="twitter:image:alt" content="${esc(page.ogImageAlt)}">
 
-  <script>document.documentElement.classList.add('js');if(!document.fonts)document.documentElement.classList.add('icons');setTimeout(function(){document.documentElement.classList.add('icons')},4000)</script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preload" as="image" type="image/webp" imagesrcset="${assets.hero.srcset}" imagesizes="100vw" fetchpriority="high">
-  ${asyncCss(fonts)}
-  ${asyncCss(icons, showIcons)}
+  <script>document.documentElement.classList.add('js')</script>
+  <!-- До LCP — ни одного стороннего домена: шрифты свои, иконки — inline SVG -->
+  <link rel="preload" as="image" type="image/avif" imagesrcset="${assets.hero.mobile}" imagesizes="100vw" media="(max-width: 639px)" fetchpriority="high">
+  <link rel="preload" as="image" type="image/avif" imagesrcset="${assets.hero.desktop}" imagesizes="100vw" media="(min-width: 640px)" fetchpriority="high">
+  <link rel="preload" as="font" type="font/woff2" href="${assets.fonts['playfair-display.woff2']}" crossorigin>
+  <!-- Весь CSS (Tailwind после purge, ~6 КБ gzip) встроен: отдельного блокирующего запроса нет -->
   <style>${assets.css}</style>
-  <style>
-    .material-symbols-outlined{display:inline-block;width:1em;height:1em;line-height:1!important;box-sizing:content-box;overflow:hidden;white-space:nowrap;direction:ltr;vertical-align:middle}
-    .js:not(.icons) .material-symbols-outlined{color:transparent!important}
-  </style>
-
+${assets.analytics}
   <script type="application/ld+json">
 ${ld}
   </script>`;
@@ -446,9 +423,17 @@ async function main() {
   ];
 
   // Картинки, которые нужны в <head> и JSON-LD
-  const hero = await variants(page.heroImage, [640, 828, 1200]);
-  const heroPicture = `<picture class="contents"><source type="image/webp" srcset="${hero.webp.map((x) => `${x.url} ${x.w}w`).join(', ')}" sizes="100vw">` +
-    `<img src="${hero.jpg}" width="${hero.jpgWidth}" height="${hero.jpgHeight}" alt="${esc(page.heroAlt)}" fetchpriority="high" decoding="async" class="absolute inset-0 w-full h-full object-cover"></picture>`;
+  // Hero (LCP): на мобилке — отдельный центральный кроп под пропорции блока, на десктопе — полный кадр.
+  // Под hero тёмная вуаль 75%, поэтому AVIF сжимается сильнее без видимой разницы.
+  const heroQ = { avif: 42, webp: 65 };
+  const hero = await variants(page.heroImage, [800, 1200], { quality: heroQ });
+  const heroM = await variants(page.heroImage, [400, 750, 844], { crop: { aspect: 1.25 }, quality: heroQ });
+  const heroPicture = `<picture class="contents">` +
+    `<source media="(max-width: 639px)" type="image/avif" srcset="${heroM.srcset('avif')}" sizes="100vw">` +
+    `<source media="(max-width: 639px)" type="image/webp" srcset="${heroM.srcset('webp')}" sizes="100vw">` +
+    `<source type="image/avif" srcset="${hero.srcset('avif')}" sizes="100vw">` +
+    `<source type="image/webp" srcset="${hero.srcset('webp')}" sizes="100vw">` +
+    `<img src="${hero.jpg}" width="${hero.jpgWidth}" height="${hero.jpgHeight}" alt="${esc(page.heroAlt)}" fetchpriority="high" decoding="async" class="absolute inset-0 w-full h-full object-cover" style="background-color:${hero.color}"></picture>`;
 
   const ogBuf = readFileSync(join(ROOT, page.ogImage));
   const ogMeta = await sharp(ogBuf).metadata();
@@ -462,12 +447,20 @@ async function main() {
   for (const v of videos) videoThumbs[v.vkId] = (await variants(v.thumbnail, v === videos[0] ? [640, 1024] : [288])).jpg;
 
   const assets = {
-    // CSS (~22 КБ, ~6 КБ gzip) встраивается в <head>: нет блокирующего запроса, быстрее первая отрисовка
-    css: read('assets/css/styles.css').replace(/<\/style/gi, '<\\/style'),
-    js: copyVersioned('/assets/js/main.js'),
-    hero: { srcset: hero.webp.map((x) => `${x.url} ${x.w}w`).join(', ') },
+    js: copyHashed('/assets/js/main.js', Buffer.from((await terser(read('assets/js/main.js'), { ecma: 2017, compress: true, mangle: true })).code)),
+    hero: { mobile: heroM.srcset('avif'), desktop: hero.srcset('avif') },
+    fonts: {},
     og,
+    analytics: analyticsSnippet(),
   };
+  // Шрифты: копируем с хешем и подставляем пути в CSS
+  let css = read('assets/css/styles.css');
+  css = css.replace(/url\((['"]?)\/assets\/fonts\/([^'")]+)\1\)/g, (_, q, f) => {
+    assets.fonts[f] = assets.fonts[f] || copyHashed(`/assets/fonts/${f}`);
+    return `url(${assets.fonts[f]})`;
+  });
+  if (!assets.fonts['playfair-display.woff2']) throw new Error('В CSS нет @font-face Playfair Display');
+  assets.css = css.replace(/<\/style/gi, '<\\/style');
   const ld = jsonLd(content, { hero: { url: hero.jpg.replace(PAGE_PATH, ''), width: hero.jpgWidth, height: hero.jpgHeight }, videos: Object.fromEntries(Object.entries(videoThumbs).map(([k, u]) => [k, u.replace(PAGE_PATH, '')])) });
 
   const allRecipes = collections.find((c) => c.url.includes('novogodnee-menyu'));
@@ -495,9 +488,16 @@ async function main() {
     if (p === '/assets/js/main.js') return assets.js;
     throw new Error(`Неизвестный ассет ${p}`);
   });
-  html = html.replace(/\{\{([A-Z0-9_]+)\}\}/g, (_, k) => {
+  html = html.replace(/\{\{(?!ICON_SPRITE)([A-Z0-9_]+)\}\}/g, (_, k) => {
     if (!(k in parts)) throw new Error(`Нет значения для {{${k}}}`);
     return parts[k];
+  });
+  html = html.replace('{{ICON_SPRITE}}', iconSprite());
+  // Минификация HTML (JSON-LD и встроенный CSS не трогаем — они уже компактные)
+  html = await minify(html, {
+    collapseWhitespace: true, conservativeCollapse: true, removeComments: true, collapseBooleanAttributes: true,
+    removeRedundantAttributes: true, removeScriptTypeAttributes: false, sortAttributes: false, minifyJS: true, minifyCSS: false,
+    ignoreCustomComments: [/^\s*ЧЕРНОВИК/],
   });
   writeFileSync(join(OUT, 'index.html'), html);
 
@@ -512,9 +512,9 @@ async function main() {
     ],
   }, null, 2));
 
-  // Sitemap: лежит в корне сайта (/sitemap-novyj-god.xml), т.к. URL страницы — /novyj-god без слеша
+  // Sitemap: лежит в корне сайта (/sitemap-novyj-god-2027.xml), т.к. URL страницы — /novyj-god-2027 без слеша
   const lastmod = page.dateModified;
-  writeFileSync(join(DIST, 'sitemap-novyj-god.xml'), `<?xml version="1.0" encoding="UTF-8"?>
+  writeFileSync(join(DIST, 'sitemap-novyj-god-2027.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>${CANONICAL_URL}</loc>

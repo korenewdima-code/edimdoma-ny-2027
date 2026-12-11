@@ -162,7 +162,8 @@
 
       var r = player.getBoundingClientRect();
       if (r.top < 56 || r.bottom > window.innerHeight) {
-        player.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+        player.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
       }
     }
 

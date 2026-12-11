@@ -1,0 +1,162 @@
+{
+  "url": "https://edimdoma-ny-2027.vercel.app/novyj-god",
+  "sizes": null,
+  "mobile": {
+    "score": 99,
+    "fcp": 979.686,
+    "lcp": 1419.6860000000001,
+    "cls": 0,
+    "tbt": 40,
+    "si": 1248.7334513916965,
+    "totalBytes": 398269,
+    "byType": {
+      "html": 32387,
+      "css": 0,
+      "js": 1824,
+      "img": 269314,
+      "fonts": 92129,
+      "other": 2615
+    },
+    "requests": 24,
+    "requestsBeforeLcp": 20,
+    "bytesBeforeLcp": 370618,
+    "thirdPartyBeforeLcp": [],
+    "lcpElement": "main#top > section.relative > picture.contents > img.absolute — <img src=\"https://edimdoma-ny-2027.vercel.app/novyj-god/assets/img/hero-m.6cba3b6d.7…\" width=\"1200\" height=\"675\" alt=\"Праздничный новогодний",
+    "top10": [
+      {
+        "url": "/novyj-god/assets/fonts/raleway.7c8767dd.woff2",
+        "type": "fonts",
+        "kb": 34.1
+      },
+      {
+        "url": "/novyj-god",
+        "type": "html",
+        "kb": 31.6
+      },
+      {
+        "url": "/novyj-god/assets/fonts/playfair-display.326dafc2.woff2",
+        "type": "fonts",
+        "kb": 30.6
+      },
+      {
+        "url": "/novyj-god/assets/img/hero-m.6cba3b6d.750.avif",
+        "type": "img",
+        "kb": 25.1
+      },
+      {
+        "url": "/novyj-god/assets/img/recipes/34213.9d6044ef.580.avif",
+        "type": "img",
+        "kb": 22.6
+      },
+      {
+        "url": "/novyj-god/assets/img/tags/gus-v-duhovke.5cb86f9c.400.avif",
+        "type": "img",
+        "kb": 21.5
+      },
+      {
+        "url": "/novyj-god/assets/img/tags/olivie.405ffc96.400.avif",
+        "type": "img",
+        "kb": 21.2
+      },
+      {
+        "url": "/novyj-god/assets/img/recipes/15754.276805d5.580.avif",
+        "type": "img",
+        "kb": 20.6
+      },
+      {
+        "url": "/novyj-god/assets/img/recipes/31609.c0c6a9ac.580.avif",
+        "type": "img",
+        "kb": 18.9
+      },
+      {
+        "url": "/novyj-god/assets/img/tags/vypechka.a0337d81.400.avif",
+        "type": "img",
+        "kb": 18.2
+      }
+    ],
+    "runs": [
+      99,
+      100,
+      99
+    ]
+  },
+  "desktop": {
+    "score": 100,
+    "fcp": 329.97,
+    "lcp": 387.313,
+    "cls": 0,
+    "tbt": 0,
+    "si": 468.734988999558,
+    "totalBytes": 491059,
+    "byType": {
+      "html": 32388,
+      "css": 0,
+      "js": 1825,
+      "img": 361977,
+      "fonts": 92224,
+      "other": 2645
+    },
+    "requests": 31,
+    "requestsBeforeLcp": 28,
+    "bytesBeforeLcp": 472012,
+    "thirdPartyBeforeLcp": [],
+    "lcpElement": "main#top > section.relative > picture.contents > img.absolute — <img src=\"https://edimdoma-ny-2027.vercel.app/novyj-god/assets/img/hero.15b7560c.120…\" width=\"1200\" height=\"675\" alt=\"Праздничный новогодний",
+    "top10": [
+      {
+        "url": "/novyj-god/assets/img/hero.15b7560c.1200.avif",
+        "type": "img",
+        "kb": 42.2
+      },
+      {
+        "url": "/novyj-god/assets/img/video/456241550.8f9c9577.1024.avif",
+        "type": "img",
+        "kb": 35.6
+      },
+      {
+        "url": "/novyj-god/assets/fonts/raleway.7c8767dd.woff2",
+        "type": "fonts",
+        "kb": 34.1
+      },
+      {
+        "url": "/novyj-god",
+        "type": "html",
+        "kb": 31.6
+      },
+      {
+        "url": "/novyj-god/assets/fonts/playfair-display.326dafc2.woff2",
+        "type": "fonts",
+        "kb": 30.7
+      },
+      {
+        "url": "/novyj-god/assets/img/tags/gus-v-duhovke.5cb86f9c.400.avif",
+        "type": "img",
+        "kb": 21.5
+      },
+      {
+        "url": "/novyj-god/assets/img/recipes/16559.da30d2a7.400.avif",
+        "type": "img",
+        "kb": 21.3
+      },
+      {
+        "url": "/novyj-god/assets/img/tags/olivie.405ffc96.400.avif",
+        "type": "img",
+        "kb": 21.2
+      },
+      {
+        "url": "/novyj-god/assets/img/recipes/15976.73092378.400.avif",
+        "type": "img",
+        "kb": 18.2
+      },
+      {
+        "url": "/novyj-god/assets/img/tags/vypechka.a0337d81.400.avif",
+        "type": "img",
+        "kb": 18.1
+      }
+    ],
+    "runs": [
+      100,
+      100,
+      100
+    ]
+  }
+}

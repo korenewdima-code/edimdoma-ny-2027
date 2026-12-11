@@ -7,30 +7,84 @@
   "cleanUrls": true,
   "trailingSlash": false,
   "redirects": [
-    { "source": "/", "destination": "/novyj-god", "permanent": false }
+    {
+      "source": "/",
+      "destination": "/novyj-god-2027",
+      "permanent": false
+    },
+    {
+      "source": "/novyj-god",
+      "destination": "/novyj-god-2027",
+      "permanent": false
+    }
   ],
   "headers": [
     {
       "source": "/(.*)",
-      "has": [{ "type": "host", "value": "(.*)\\.vercel\\.app" }],
-      "missing": [{ "type": "header", "key": "x-edimdoma-proxy" }],
-      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
+      "has": [
+        {
+          "type": "host",
+          "value": "(.*)\\.vercel\\.app"
+        }
+      ],
+      "missing": [
+        {
+          "type": "header",
+          "key": "x-edimdoma-proxy"
+        }
+      ],
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
     },
     {
-      "source": "/novyj-god/assets/(css|js|img)/(.*)",
-      "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
+      "source": "/novyj-god-2027/assets/(css|js|img|fonts)/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
     },
     {
-      "source": "/novyj-god/assets/og/(.*)",
-      "headers": [{ "key": "Cache-Control", "value": "public, max-age=86400" }]
+      "source": "/novyj-god-2027/assets/og/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400"
+        }
+      ]
     },
     {
-      "source": "/novyj-god",
-      "headers": [{ "key": "Cache-Control", "value": "public, max-age=0, s-maxage=600, stale-while-revalidate=86400" }]
+      "source": "/novyj-god-2027",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, s-maxage=300, stale-while-revalidate=86400"
+        }
+      ]
     },
     {
-      "source": "/(sitemap-novyj-god\\.xml|novyj-god/site\\.webmanifest)",
-      "headers": [{ "key": "Cache-Control", "value": "public, max-age=3600" }]
+      "source": "/(sitemap-novyj-god-2027\\.xml|novyj-god-2027/site\\.webmanifest)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=3600"
+        }
+      ]
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/favicon.ico",
+      "destination": "https://www.edimdoma.ru/favicon.ico"
+    },
+    {
+      "source": "/new/:file(favicon-.*|apple-touch-icon-.*)",
+      "destination": "https://www.edimdoma.ru/new/:file"
     }
   ]
 }

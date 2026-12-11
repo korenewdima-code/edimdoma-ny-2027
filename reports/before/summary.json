@@ -1,0 +1,173 @@
+{
+  "url": "http://localhost:4174/novyj-god",
+  "sizes": {
+    "html": 33739,
+    "css": 0,
+    "js": 3068,
+    "cssInline": 5283
+  },
+  "mobile": {
+    "score": 97,
+    "fcp": 928.8902999999999,
+    "lcp": 2636.399475,
+    "cls": 0.002473106564338017,
+    "tbt": 0,
+    "si": 928.8902999999999,
+    "totalBytes": 653208,
+    "byType": {
+      "html": 28219,
+      "css": 1889,
+      "js": 3465,
+      "img": 480060,
+      "fonts": 137003,
+      "other": 2572
+    },
+    "requests": 32,
+    "requestsBeforeLcp": 21,
+    "bytesBeforeLcp": 514982,
+    "thirdPartyBeforeLcp": [
+      "fonts.googleapis.com",
+      "www.edimdoma.ru"
+    ],
+    "lcpElement": "main#top > section.relative > picture.contents > img.absolute — <img src=\"http://localhost:4174/novyj-god/assets/img/hero.398aa0c6.828.webp\" width=\"1200\" height=\"675\" alt=\"Праздничный новогодний стол: фар",
+    "top10": [
+      {
+        "url": "/novyj-god/assets/img/tags/gus-v-duhovke.c3ad3519.580.webp",
+        "type": "img",
+        "kb": 52.8
+      },
+      {
+        "url": "/novyj-god/assets/img/tags/olivie.368431f7.580.webp",
+        "type": "img",
+        "kb": 50.7
+      },
+      {
+        "url": "/novyj-god/assets/img/hero.398aa0c6.828.webp",
+        "type": "img",
+        "kb": 46.2
+      },
+      {
+        "url": "https://fonts.gstatic.com/s/raleway/v37/1Ptug8zYS_SKggPNyC0IT4ttDfA.woff2",
+        "type": "fonts",
+        "kb": 42.1
+      },
+      {
+        "url": "https://fonts.gstatic.com/s/playfairdisplay/v40/nuFiD-vYSZviVYUb_rj3ij__anPXDTzYgEM86xQ.woff2",
+        "type": "fonts",
+        "kb": 37.6
+      },
+      {
+        "url": "/novyj-god/assets/img/tags/vypechka.8832ff7d.580.webp",
+        "type": "img",
+        "kb": 36.8
+      },
+      {
+        "url": "/novyj-god/assets/img/tags/garniry.270fe626.580.webp",
+        "type": "img",
+        "kb": 36.5
+      },
+      {
+        "url": "/novyj-god/assets/img/tags/ryba.90dbd701.580.webp",
+        "type": "img",
+        "kb": 34.5
+      },
+      {
+        "url": "/novyj-god/assets/img/tags/salat-tsezar-s-kuritsey.c022d751.580.webp",
+        "type": "img",
+        "kb": 30.5
+      },
+      {
+        "url": "/novyj-god/assets/img/tags/novogodnee-menyu.a4ac703c.580.webp",
+        "type": "img",
+        "kb": 30.3
+      }
+    ],
+    "runs": [
+      97,
+      97,
+      97
+    ]
+  },
+  "desktop": {
+    "score": 100,
+    "fcp": 229.9234,
+    "lcp": 589.8468,
+    "cls": 0.0011918665908291185,
+    "tbt": 0,
+    "si": 229.9234,
+    "totalBytes": 655210,
+    "byType": {
+      "html": 28219,
+      "css": 1892,
+      "js": 3465,
+      "img": 482053,
+      "fonts": 137011,
+      "other": 2570
+    },
+    "requests": 45,
+    "requestsBeforeLcp": 34,
+    "bytesBeforeLcp": 516977,
+    "thirdPartyBeforeLcp": [
+      "fonts.googleapis.com",
+      "www.edimdoma.ru"
+    ],
+    "lcpElement": "main#top > section.relative > picture.contents > img.absolute — <img src=\"http://localhost:4174/novyj-god/assets/img/hero.398aa0c6.1200.webp\" width=\"1200\" height=\"675\" alt=\"Праздничный новогодний стол: фа",
+    "top10": [
+      {
+        "url": "/novyj-god/assets/img/hero.398aa0c6.1200.webp",
+        "type": "img",
+        "kb": 74.3
+      },
+      {
+        "url": "/novyj-god/assets/img/articles/45357.4d7a4153.960.webp",
+        "type": "img",
+        "kb": 56.3
+      },
+      {
+        "url": "/novyj-god/assets/img/video/456241550.43bbd4a4.1024.webp",
+        "type": "img",
+        "kb": 45.9
+      },
+      {
+        "url": "https://fonts.gstatic.com/s/raleway/v37/1Ptug8zYS_SKggPNyC0IT4ttDfA.woff2",
+        "type": "fonts",
+        "kb": 42.1
+      },
+      {
+        "url": "https://fonts.gstatic.com/s/playfairdisplay/v40/nuFiD-vYSZviVYUb_rj3ij__anPXDTzYgEM86xQ.woff2",
+        "type": "fonts",
+        "kb": 37.6
+      },
+      {
+        "url": "/novyj-god",
+        "type": "html",
+        "kb": 27.6
+      },
+      {
+        "url": "https://fonts.gstatic.com/s/raleway/v37/1Ptug8zYS_SKggPNyCkIT4ttDfCmxA.woff2",
+        "type": "fonts",
+        "kb": 21.4
+      },
+      {
+        "url": "https://fonts.gstatic.com/s/playfairdisplay/v40/nuFiD-vYSZviVYUb_rj3ij__anPXDTjYgEM86xRbPQ.woff2",
+        "type": "fonts",
+        "kb": 20.7
+      },
+      {
+        "url": "/novyj-god/assets/img/tags/gus-v-duhovke.c3ad3519.320.webp",
+        "type": "img",
+        "kb": 17.3
+      },
+      {
+        "url": "/novyj-god/assets/img/tags/olivie.368431f7.320.webp",
+        "type": "img",
+        "kb": 16.9
+      }
+    ],
+    "runs": [
+      100,
+      100,
+      100
+    ]
+  }
+}

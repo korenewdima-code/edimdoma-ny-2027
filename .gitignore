@@ -6,3 +6,6 @@ dist/
 .vercel
 .env*
 .cache/
+# Сырые отчёты Lighthouse (по 1–3 МБ) — локально; в git только summary.*
+reports/**/mobile-*.json
+reports/**/desktop-*.json

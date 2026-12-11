@@ -2,21 +2,26 @@
   "name": "edimdoma-ny-2027",
   "version": "0.1.0",
   "private": true,
-  "description": "Новогодний лендинг edimdoma.ru/novyj-god",
+  "description": "Новогодний лендинг edimdoma.ru/novyj-god-2027",
   "scripts": {
     "build:css": "tailwindcss -c tailwind.config.js -i ./src/input.css -o ./assets/css/styles.css --minify",
     "build": "npm run build:css && node scripts/build.js && node scripts/check.mjs",
     "dev": "npm run build && serve dist -l 4173",
     "content": "python3 scripts/fetch-content.py",
     "og": "node scripts/make-og.mjs",
-    "check": "node scripts/check.mjs"
+    "check": "node scripts/check.mjs",
+    "perf": "npm run build && node scripts/perf.mjs",
+    "perf:report": "node scripts/perf.mjs --no-budget --out"
   },
   "devDependencies": {
     "@tailwindcss/container-queries": "^0.1.1",
     "@tailwindcss/forms": "^0.5.11",
+    "html-minifier-terser": "^7.2.0",
+    "lighthouse": "^12.8.2",
     "serve": "^14.2.8",
     "sharp": "^0.34.5",
-    "tailwindcss": "^3.4.19"
+    "tailwindcss": "^3.4.19",
+    "terser": "^5.51.4"
   },
   "type": "module"
 }
