@@ -1,0 +1,9 @@
+{
+  "SITE_URL": "https://www.edimdoma.ru",
+  "PAGE_PATH": "/novyj-god",
+  "CANONICAL_URL": "https://www.edimdoma.ru/novyj-god",
+  "SITE_NAME": "Едим Дома",
+  "THEME_COLOR": "#1F3D2B",
+  "LOCALE": "ru_RU",
+  "VERCEL_HOST": "edimdoma-ny-2027.vercel.app"
+}

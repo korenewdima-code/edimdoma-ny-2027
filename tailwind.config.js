@@ -1,7 +1,7 @@
 /** @type {import('tailwindcss').Config} */
 // Тема перенесена 1:1 из inline-конфига экспорта Google Stitch.
 module.exports = {
-  content: ['./*.html', './assets/js/**/*.js'],
+  content: ['./src/**/*.html', './scripts/build.js', './assets/js/**/*.js'],
   darkMode: 'class',
   theme: {
     extend: {

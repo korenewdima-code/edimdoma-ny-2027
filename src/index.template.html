@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<!-- Шаблон. Страница собирается командой npm run build (scripts/build.js) из data/content.json и site.config.json.
+     Не правьте dist/ руками. {{…}} — подстановки сборщика. -->
+<html lang="ru"><head>
+{{HEAD}}
+</head>
+<body class="bg-surface text-on-surface font-body min-h-screen flex flex-col antialiased">
+
+  <!-- 1. Header -->
+  <header class="sticky top-0 z-40 bg-primary text-on-primary border-b border-outline-variant">
+    <div class="max-w-7xl mx-auto px-gutter-lg lg:px-page-margin h-14 flex items-center justify-between gap-gutter-lg">
+      <a href="#top" class="flex items-center gap-gutter-sm group" aria-label="Едим Дома — в начало страницы">
+        <span class="w-7 h-7 rounded-full border border-outline-variant flex items-center justify-center text-warm-gold">
+          <span class="material-symbols-outlined text-label-lg" aria-hidden="true">auto_awesome</span>
+        </span>
+        <span class="font-display text-title-lg text-on-primary tracking-normal" data-design-text-token="title-lg">Едим Дома</span>
+      </a>
+
+      <nav aria-label="Основная навигация" class="hidden md:flex items-center gap-gutter-xl">
+        <a href="#recipes" class="font-label text-label-lg text-on-primary hover:text-warm-gold transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">Рецепты</a>
+        <a href="#collections" class="font-label text-label-lg text-on-primary hover:text-warm-gold transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">Подборки</a>
+        <a href="#video" class="font-label text-label-lg text-on-primary hover:text-warm-gold transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">Видео</a>
+        <a href="#articles" class="font-label text-label-lg text-on-primary hover:text-warm-gold transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">Статьи</a>
+      </nav>
+
+      <div class="flex items-center gap-gutter-sm">
+        <button id="mobile-menu-toggle" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobile-nav" class="md:hidden inline-flex items-center justify-center w-8 h-8 rounded-full border border-outline-variant text-warm-gold bg-primary transition-colors duration-state-change ease-state-change hover:bg-forest-dark focus-visible:outline focus-visible:outline-2 focus-visible:outline-warm-gold">
+          <span class="material-symbols-outlined text-label-lg">menu</span>
+        </button>
+      </div>
+    </div>
+
+    <nav id="mobile-nav" aria-label="Мобильная навигация" class="hidden md:hidden border-t border-outline-variant bg-forest-dark px-gutter-lg py-gutter-md flex-col gap-gutter-sm">
+      <a href="#recipes" class="py-gutter-xs font-label text-label-lg text-on-primary hover:text-warm-gold" data-design-text-token="label-lg">Рецепты</a>
+      <a href="#collections" class="py-gutter-xs font-label text-label-lg text-on-primary hover:text-warm-gold" data-design-text-token="label-lg">Подборки</a>
+      <a href="#video" class="py-gutter-xs font-label text-label-lg text-on-primary hover:text-warm-gold" data-design-text-token="label-lg">Видео</a>
+      <a href="#articles" class="py-gutter-xs font-label text-label-lg text-on-primary hover:text-warm-gold" data-design-text-token="label-lg">Статьи</a>
+    </nav>
+  </header>
+
+  <main id="top" class="flex-1">
+
+    <!-- 2. Hero -->
+    <section aria-labelledby="page-title" class="relative bg-forest-dark text-on-primary overflow-hidden border-b border-outline-variant">
+      {{HERO_PICTURE}}
+      <div class="absolute inset-0 bg-forest-dark/75"></div>
+
+      <div class="relative z-10 max-w-7xl mx-auto px-gutter-md sm:px-gutter-lg lg:px-page-margin py-gutter-lg sm:py-gutter-xl flex flex-col items-center text-center gap-gutter-md">
+        {{BREADCRUMBS}}
+
+        <!-- Ornamental framed hero heading -->
+        <div class="max-w-3xl flex flex-col items-center gap-gutter-sm">
+          <h1 id="page-title" class="font-display text-display-lg-mobile lg:text-display-lg text-on-primary text-balance" data-design-text-token="display-lg">
+            {{H1}}
+          </h1>
+          <div class="flex items-center justify-center gap-gutter-md w-48">
+            <span class="h-px flex-1 bg-warm-gold"></span>
+            <span class="material-symbols-outlined text-label-lg text-warm-gold" aria-hidden="true">star</span>
+            <span class="h-px flex-1 bg-warm-gold"></span>
+          </div>
+          <p class="font-body text-body-md sm:text-body-lg text-gold-light text-pretty max-w-2xl" data-design-text-token="body-lg">
+            {{SUBTITLE}}
+          </p>
+        </div>
+
+        <!-- Enlarged countdown widget -->
+        <div class="inline-flex items-center gap-gutter-xs sm:gap-gutter-md px-gutter-sm sm:px-gutter-xl py-gutter-sm sm:py-gutter-md rounded-md border-2 border-outline-variant bg-forest-dark/90 text-gold-light">
+          <span class="material-symbols-outlined text-title-md sm:text-headline-md text-warm-gold shrink-0" aria-hidden="true">schedule</span>
+          <span id="ny-countdown" class="font-headline text-title-md sm:text-headline-md tabular-nums" aria-live="off">{{COUNTDOWN}}</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Подборки к празднику -->
+    <section id="collections" aria-labelledby="collections-title" class="bg-surface pt-gutter-xl pb-section border-b border-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-lg lg:px-page-margin">
+        <!-- Ornamental section header -->
+        <div class="flex flex-col items-center text-center mb-gutter-xl gap-gutter-sm">
+          <div class="inline-flex items-center gap-gutter-md px-gutter-xl py-gutter-sm border border-outline-variant rounded-sm bg-surface-container-high">
+            <span class="w-2 h-2 rotate-45 bg-warm-gold"></span>
+            <h2 id="collections-title" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface" data-design-text-token="headline-lg">
+              Подборки к празднику
+            </h2>
+            <span class="w-2 h-2 rotate-45 bg-warm-gold"></span>
+          </div>
+          <p class="font-body text-body-md text-on-surface-variant max-w-xl" data-design-text-token="body-md">
+            Проверенные идеи для каждого этапа праздничного застолья — от первых закусок до полуночного десерта.
+          </p>
+        </div>
+
+        <!-- Подборки (data/content.json → collections) -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-gutter-sm sm:gap-gutter-lg items-stretch">
+{{COLLECTIONS}}
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Лучшие новогодние рецепты -->
+    <section id="recipes" aria-labelledby="recipes-title" class="bg-surface-container-low py-section border-b border-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-lg lg:px-page-margin">
+        <!-- Ornamental section header -->
+        <div class="flex flex-col items-center text-center mb-gutter-xl gap-gutter-sm">
+          <div class="inline-flex items-center gap-gutter-md px-gutter-xl py-gutter-sm border border-outline-variant rounded-sm bg-surface-container-high">
+            <span class="w-2 h-2 rotate-45 bg-warm-gold"></span>
+            <h2 id="recipes-title" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface" data-design-text-token="headline-lg">
+              Лучшие новогодние рецепты
+            </h2>
+            <span class="w-2 h-2 rotate-45 bg-warm-gold"></span>
+          </div>
+          <p class="font-body text-body-md text-on-surface-variant max-w-xl" data-design-text-token="body-md">
+            Любимые праздничные блюда читателей «Едим Дома» с самыми высокими оценками и сохранениями.
+          </p>
+        </div>
+
+        <!-- Карточки рецептов (data/content.json → recipes). Все карточки есть в HTML;
+             с JS первые 8 видны сразу, остальные раскрываются по 8 при прокрутке (assets/js/main.js). -->
+        <div id="recipes-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-lg items-stretch">
+{{RECIPES}}
+        </div>
+        <div id="recipes-sentinel" class="recipes-sentinel mt-gutter-xl justify-center font-label text-label-lg text-on-surface-variant" data-design-text-token="label-lg">Загружаем рецепты…</div>
+
+        <div class="mt-gutter-xl flex justify-center">
+          <!-- COMPONENT: button-primary -->
+          <a href="{{ALL_RECIPES_URL}}" target="_blank" rel="noopener" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center px-gutter-xl py-gutter-md bg-primary text-on-primary border border-outline-variant rounded font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-forest-dark focus-visible:outline focus-visible:outline-2 focus-visible:outline-warm-gold">
+            <span data-design-text-token="label-lg">Все новогодние рецепты</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Новогоднее видео -->
+    <section id="video" aria-labelledby="video-title" class="bg-secondary text-on-secondary py-section border-b border-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-lg lg:px-page-margin">
+        <!-- Ornamental section header -->
+        <div class="flex flex-col items-center text-center mb-gutter-xl gap-gutter-sm">
+          <div class="inline-flex items-center gap-gutter-md px-gutter-xl py-gutter-sm border border-outline-variant rounded-sm bg-burgundy-dark">
+            <span class="w-2 h-2 rotate-45 bg-warm-gold"></span>
+            <h2 id="video-title" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-secondary" data-design-text-token="headline-lg">
+              Новогоднее видео
+            </h2>
+            <span class="w-2 h-2 rotate-45 bg-warm-gold"></span>
+          </div>
+          <p class="font-body text-body-md text-gold-light max-w-xl" data-design-text-token="body-md">
+            Пошаговые видеорецепты и кулинарные мастер-классы для вдохновения перед праздником.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
+          <!-- Главное видео: превью-фасад, по клику — плеер VK Видео (assets/js/main.js) -->
+          <div class="lg:col-span-7 flex flex-col">
+{{VIDEO_MAIN}}
+          </div>
+
+          <!-- 4 smaller video thumbnails with duration on the right: по клику видео открывается в большом плеере -->
+          <div class="lg:col-span-5 grid grid-cols-1 md:grid-cols-2 lg:flex lg:flex-col lg:justify-between gap-gutter-md">
+{{VIDEO_LIST}}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Статьи и новости -->
+    <section id="articles" aria-labelledby="articles-title" class="bg-surface py-section">
+      <div class="max-w-7xl mx-auto px-gutter-lg lg:px-page-margin">
+        <!-- Ornamental section header -->
+        <div class="flex flex-col items-center text-center mb-gutter-xl gap-gutter-sm">
+          <div class="inline-flex items-center gap-gutter-md px-gutter-xl py-gutter-sm border border-outline-variant rounded-sm bg-surface-container-high">
+            <span class="w-2 h-2 rotate-45 bg-warm-gold"></span>
+            <h2 id="articles-title" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface" data-design-text-token="headline-lg">
+              Статьи и новости
+            </h2>
+            <span class="w-2 h-2 rotate-45 bg-warm-gold"></span>
+          </div>
+          <p class="font-body text-body-md text-on-surface-variant max-w-xl" data-design-text-token="body-md">
+            Советы по сервировке, гастрономические тренды и праздничные новости редакции.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-stretch">
+          <!-- Главная статья -->
+{{ARTICLE_FEATURED}}
+
+          <!-- List of 5 items on the right -->
+          <div class="lg:col-span-6 bg-surface-container-high border border-outline-variant rounded-md p-gutter-lg flex flex-col justify-between divide-y divide-outline-variant">
+{{ARTICLE_LIST}}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    {{SEO_TEXT}}
+
+  </main>
+
+  <!-- 7. Footer -->
+  <footer class="bg-forest-dark text-on-primary border-t border-outline-variant">
+    <div class="max-w-7xl mx-auto px-gutter-lg lg:px-page-margin py-gutter-xl flex flex-col md:flex-row items-center justify-between gap-gutter-lg">
+      <div class="flex items-center gap-gutter-sm">
+        <span class="w-8 h-8 rounded-full border border-outline-variant flex items-center justify-center text-warm-gold">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">auto_awesome</span>
+        </span>
+        <div>
+          <span class="font-display text-title-lg text-on-primary block" data-design-text-token="title-lg">Едим Дома</span>
+          <span class="font-label text-label-sm text-gold-light" data-design-text-token="label-sm">© 2026-2027 <a href="{{SITE_URL}}" class="hover:text-warm-gold">edimdoma.ru</a></span>
+        </div>
+      </div>
+
+      <nav aria-label="Ссылки в подвале" class="flex flex-wrap items-center justify-center gap-gutter-md lg:gap-gutter-lg">
+        <a href="#recipes" class="font-label text-label-lg text-on-primary hover:text-warm-gold transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">Рецепты</a>
+        <a href="#collections" class="font-label text-label-lg text-on-primary hover:text-warm-gold transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">Подборки</a>
+        <a href="#video" class="font-label text-label-lg text-on-primary hover:text-warm-gold transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">Видео</a>
+        <a href="#articles" class="font-label text-label-lg text-on-primary hover:text-warm-gold transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">Статьи</a>
+        <a href="#top" class="font-label text-label-lg text-on-primary hover:text-warm-gold transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">О проекте</a>
+      </nav>
+
+      <div class="flex items-center gap-gutter-sm">
+        <a href="https://vk.ru/edimdoma_ru" target="_blank" rel="noopener" aria-label="«Едим Дома» во ВКонтакте" class="w-10 h-10 rounded-full border border-outline-variant flex items-center justify-center text-warm-gold hover:bg-primary transition-colors duration-state-change ease-state-change">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M15.07 2H8.93C3.33 2 2 3.33 2 8.93v6.14C2 20.67 3.33 22 8.93 22h6.14c5.6 0 6.93-1.33 6.93-6.93V8.93C22 3.33 20.67 2 15.07 2zm3.08 14.27h-1.46c-.55 0-.72-.44-1.72-1.44-.87-.84-1.25-.95-1.47-.95-.3 0-.38.08-.38.49v1.31c0 .35-.11.59-1.05.59-1.55 0-3.27-.94-4.48-2.69-1.82-2.55-2.31-4.47-2.31-4.86 0-.21.08-.41.49-.41h1.46c.37 0 .51.17.65.56.71 2.06 1.91 3.86 2.41 3.86.19 0 .27-.08.27-.55v-2.15c-.06-.99-.58-1.07-.58-1.42 0-.17.14-.34.37-.34h2.29c.31 0 .42.16.42.52v2.9c0 .31.14.42.23.42.19 0 .34-.11.68-.45 1.05-1.18 1.81-3 1.81-3 .1-.21.27-.41.64-.41h1.46c.44 0 .53.22.44.52-.19.86-1.94 3.32-1.94 3.32-.16.26-.22.37 0 .66.16.21.69.68 1.05 1.09.65.74 1.15 1.36 1.29 1.79.13.43-.09.65-.52.65z"></path></svg>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="{{ASSET:/assets/js/main.js}}" defer></script>
+</body></html>

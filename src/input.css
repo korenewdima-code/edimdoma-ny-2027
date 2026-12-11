@@ -1,3 +1,9 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* Рецепты: все карточки в HTML; с JS часть скрыта до прокрутки (assets/js/main.js) */
+.js .recipe-deferred { display: none; }
+.recipes-sentinel { display: none; }
+.js .recipes-sentinel { display: flex; }
+.js .recipes-sentinel[hidden] { display: none; }

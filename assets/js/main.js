@@ -18,105 +18,51 @@
   initVideo();
 
   // ---------------------------------------------------------------------------
-  // «Лучшие новогодние рецепты»: данные из /assets/data/recipes.json
-  // (собираются scripts/fetch-recipes.py), карточки подгружаются по 8 при скролле.
-  // Разметка карточки — из макета Stitch без сложности и количества сохранений.
+  // «Лучшие новогодние рецепты»: все карточки уже есть в HTML (для поисковиков и без JS).
+  // С JS карточки после 8-й скрыты классом .recipe-deferred (CSS: .js .recipe-deferred)
+  // и раскрываются по 8 при прокрутке к концу списка.
   // ---------------------------------------------------------------------------
   function initRecipes() {
-    var grid = document.getElementById('recipes-grid');
     var sentinel = document.getElementById('recipes-sentinel');
-    if (!grid || !sentinel) return;
-
+    if (!sentinel) return;
     var BATCH = 8;
-    var recipes = [];
-    var shown = 0;
+    var hidden = Array.prototype.slice.call(document.querySelectorAll('#recipes-grid .recipe-deferred'));
     var observer;
-    var onDone;
+    var pending = false;
 
-    function esc(str) {
-      return String(str).replace(/[&<>"']/g, function (c) {
-        return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
-      });
+    function done() {
+      if (observer) observer.disconnect();
+      window.removeEventListener('scroll', schedule);
+      sentinel.hidden = true;
     }
-
-    function card(r) {
-      var media = r.image
-        ? '<img src="' + esc(r.image) + '" alt="' + esc(r.name) + '" width="580" height="450" loading="lazy" decoding="async" class="w-full h-full object-cover">'
-        : '<div class="w-full h-full flex items-center justify-center text-outline-variant" role="img" aria-label="' + esc(r.name) + ' — фото пока нет">' +
-            '<span class="material-symbols-outlined text-headline-lg" aria-hidden="true">restaurant</span></div>';
-      var time = r.time
-        ? '<div class="flex items-center gap-gutter-md text-on-surface-variant">' +
-            '<span class="inline-flex items-center gap-gutter-xs font-body text-body-md tabular-nums" data-design-text-token="body-md">' +
-              '<span class="material-symbols-outlined text-label-lg" aria-hidden="true">schedule</span>' + esc(r.time) + '</span></div>'
-        : '';
-      var rating = r.rating
-        ? '<div class="flex items-center justify-between pt-gutter-sm border-t border-surface-container">' +
-            '<span class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-on-surface tabular-nums" data-design-text-token="label-lg">' +
-              '<span class="material-symbols-outlined text-warm-gold text-label-lg" style="font-variation-settings: \'FILL\' 1;" aria-hidden="true">star</span>' +
-              '<span class="sr-only">Рейтинг </span>' + esc(r.rating) + '</span></div>'
-        : '';
-
-      return '<article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-container-high border border-outline-variant rounded-md overflow-hidden flex flex-col transition-transform duration-state-change ease-state-change hover:-translate-y-0.5">' +
-        '<a href="' + esc(r.url) + '" target="_blank" rel="noopener" class="group flex flex-col flex-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-warm-gold">' +
-          '<div class="relative aspect-[4/3] bg-surface-container">' + media + '</div>' +
-          '<div class="p-gutter-md flex flex-col gap-gutter-sm flex-1 justify-between">' +
-            '<header><h3 class="font-title text-title-lg text-on-surface group-hover:text-secondary transition-colors duration-state-change ease-state-change" data-design-text-token="title-lg">' + esc(r.name) + '</h3></header>' +
-            '<div class="flex flex-col gap-gutter-sm">' + time + rating + '</div>' +
-          '</div>' +
-        '</a>' +
-      '</article>';
+    function revealNext() {
+      hidden.splice(0, BATCH).forEach(function (el) { el.classList.remove('recipe-deferred'); });
+      if (!hidden.length) done();
     }
-
-    function renderNext() {
-      var next = recipes.slice(shown, shown + BATCH);
-      grid.insertAdjacentHTML('beforeend', next.map(card).join(''));
-      shown += next.length;
-      if (shown >= recipes.length) {
-        if (observer) observer.disconnect();
-        if (onDone) onDone();
-        sentinel.hidden = true;
-        sentinel.classList.add('hidden');
+    // Пока сентинел в зоне подгрузки, раскрываем пачки. Если сентинел выше экрана
+    // (перешли по якорю к «Видео»/«Статьям»), не раскрываем, чтобы контент под ним не уезжал.
+    function fill() {
+      pending = false;
+      if (!hidden.length) return;
+      var top = sentinel.getBoundingClientRect().top;
+      if (top < window.innerHeight + 600 && top > -600) {
+        revealNext();
+        schedule();
       }
     }
+    function schedule() {
+      if (!pending) { pending = true; setTimeout(fill, 50); }
+    }
 
-    fetch('/assets/data/recipes.json')
-      .then(function (res) {
-        if (!res.ok) throw new Error('HTTP ' + res.status);
-        return res.json();
-      })
-      .then(function (data) {
-        recipes = data;
-        renderNext();
-        if (shown >= recipes.length) return;
-        if (!('IntersectionObserver' in window)) {
-          while (shown < recipes.length) renderNext();
-          return;
-        }
-        // Пока сентинел в зоне подгрузки, догружаем пачки. Observer сообщает только об изменении
-        // пересечения, поэтому после каждой пачки проверяем сами. Если сентинел выше экрана
-        // (перешли по якорю к «Видео»/«Статьям»), не грузим, чтобы контент под ним не уезжал.
-        var pending = false;
-        function fill() {
-          pending = false;
-          if (shown >= recipes.length) return;
-          var top = sentinel.getBoundingClientRect().top;
-          if (top < window.innerHeight + 600 && top > -600) {
-            renderNext();
-            if (!pending) { pending = true; setTimeout(fill, 50); }
-          }
-        }
-        function schedule() {
-          if (!pending) { pending = true; setTimeout(fill, 50); }
-        }
-        observer = new IntersectionObserver(schedule, { rootMargin: '600px 0px' });
-        observer.observe(sentinel);
-        // Запасной триггер: IntersectionObserver может пропускать события в фоновых/неотрисованных вкладках.
-        window.addEventListener('scroll', schedule, { passive: true });
-        onDone = function () { window.removeEventListener('scroll', schedule); };
-      })
-      .catch(function () {
-        sentinel.textContent = 'Не удалось загрузить рецепты';
-      });
+    if (!hidden.length) { done(); return; }
+    if (!('IntersectionObserver' in window)) {
+      while (hidden.length) revealNext();
+      return;
+    }
+    observer = new IntersectionObserver(schedule, { rootMargin: '600px 0px' });
+    observer.observe(sentinel);
+    // Запасной триггер: IntersectionObserver может пропускать события в фоновых вкладках.
+    window.addEventListener('scroll', schedule, { passive: true });
   }
 
   // Таймер до Нового года: 1 января 2027, 00:00 по Москве (UTC+3) = 31.12.2026 21:00 UTC
@@ -190,7 +136,8 @@
     function play(link) {
       var oid = link.getAttribute('data-vk-oid');
       var id = link.getAttribute('data-vk-id');
-      var title = link.querySelector('img') ? link.querySelector('img').alt : 'Видео';
+      var img = link.querySelector('img');
+      var title = img ? img.alt.replace(/^Видео: /, '') : 'Видео';
       if (!frame) {
         // Заменяем обложку-ссылку на контейнер с плеером тех же размеров (iframe нельзя класть внутрь <a>).
         var box = document.createElement('div');
