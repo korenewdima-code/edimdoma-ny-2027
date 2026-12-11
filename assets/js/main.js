@@ -60,7 +60,7 @@
         : '';
 
       return '<article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-container-high border border-outline-variant rounded-md overflow-hidden flex flex-col transition-transform duration-state-change ease-state-change hover:-translate-y-0.5">' +
-        '<a href="' + esc(r.url) + '" class="group flex flex-col flex-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-warm-gold">' +
+        '<a href="' + esc(r.url) + '" target="_blank" rel="noopener" class="group flex flex-col flex-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-warm-gold">' +
           '<div class="relative aspect-[4/3] bg-surface-container">' + media + badge + '</div>' +
           '<div class="p-gutter-md flex flex-col gap-gutter-sm flex-1 justify-between">' +
             '<header><h3 class="font-title text-title-lg text-on-surface group-hover:text-secondary transition-colors duration-state-change ease-state-change" data-design-text-token="title-lg">' + esc(r.name) + '</h3></header>' +

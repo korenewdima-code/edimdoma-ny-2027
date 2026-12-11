@@ -99,7 +99,7 @@ Google-аккаунт владельца проекта Stitch** (без авт�
 
 ### Подборки / теги — ✅ связаны
 
-Блок «Подборки к празднику» показывает 4 тега edimdoma.ru (количество рецептов — с их страниц на 11.12.2026):
+Блок «Подборки к празднику» показывает 8 тегов edimdoma.ru (два ряда по 4) (количество рецептов — с их страниц на 11.12.2026):
 
 | Тег | Ссылка | Обложка |
 |---|---|---|
@@ -107,8 +107,15 @@ Google-аккаунт владельца проекта Stitch** (без авт�
 | Салат цезарь с курицей (80) | https://www.edimdoma.ru/retsepty/tags/96626-salat-tsezar-s-kuritsey | `assets/img/tags/salat-tsezar-s-kuritsey.jpg` — 147950 |
 | Гусь в духовке (72) | https://www.edimdoma.ru/retsepty/tags/505-gus-v-duhovke | `assets/img/tags/gus-v-duhovke.jpg` — 137723 |
 | Салат из кальмаров (104) | https://www.edimdoma.ru/retsepty/tags/31478-salat-iz-kalmarov | `assets/img/tags/salat-iz-kalmarov.jpg` — 151494 |
+| Новогоднее меню (1 274) | https://www.edimdoma.ru/retsepty/tags/5301-novogodnee-menyu | `assets/img/tags/novogodnee-menyu.jpg` — 154831 |
+| Рыба (6 196) | https://www.edimdoma.ru/retsepty/tags/173-ryba | `assets/img/tags/ryba.jpg` — 155049 |
+| Выпечка (10 000) | https://www.edimdoma.ru/retsepty/tags/183-vypechka | `assets/img/tags/vypechka.jpg` — 155594 |
+| Гарниры (682) | https://www.edimdoma.ru/retsepty/tags/286-garniry | `assets/img/tags/garniry.jpg` — 151402 |
 
 Обложки выбраны вручную из рецептов тега (первые фото на страницах тегов часто не по теме или рекламные).
+У «Выпечки» сайт отдаёт ровно 10 000 — похоже на верхний предел счётчика, а не на точное число.
+
+Все ссылки на edimdoma.ru (теги и карточки рецептов) открываются в новой вкладке (`target="_blank" rel="noopener"`); якоря навигации по странице — в той же.
 
 ### Видео (блок «Новогоднее видео»)
 
